@@ -1,0 +1,3249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Purple Trove — Luxury Streetwear &amp; Polos | https://purple-trove.com/</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 160'%3E%3Cpath d='M42 10H178V28H162V22H58V28H42Z' fill='%236D28D9'/%3E%3Cpath fill-rule='evenodd' d='M42 33H96C115 33 125 44 125 61C125 78 115 89 96 89H58V104L42 112ZM58 47V75H93C103 75 109 69 109 61C109 53 103 47 93 47H58Z' fill='%236D28D9'/%3E%3Cpath d='M109 33H178V47H151V109L135 115V47H121Z' fill='%236D28D9'/%3E%3Cpath d='M162 53H178V106C178 116 172 122 160 127L110 146L42 120L58 112L110 132L153 115C160 112 162 108 162 101Z' fill='%236D28D9'/%3E%3C/svg%3E"
+  />
+  <style>
+    :root {
+      --bg-obsidian: #09080f;
+      --bg-card: #13111f;
+      --bg-elevated: #1b182c;
+      --bg-input: #0e0c18;
+      --border-subtle: #2a2442;
+      --border-strong: rgba(139, 92, 246, 0.55);
+      --purple-light: #c4b5fd;
+      --purple-wordmark: #7C3AED;
+      --purple-primary: #6D28D9;
+      --purple-accent: #7C3AED;
+      --purple-bright: #a855f7;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --success: #10b981;
+      --danger: #ef4444;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 24px;
+      --shadow-card: 0 20px 44px rgba(3, 2, 10, 0.75);
+      --shadow-glow: 0 0 32px rgba(124, 58, 237, 0.25);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(124, 58, 237, 0.2), transparent 36%),
+        radial-gradient(circle at 88% 10%, rgba(147, 51, 234, 0.14), transparent 40%),
+        var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    .hidden { display: none !important; }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 8, 15, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .navbar-inner {
+      min-height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+
+    .brand-lockup-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 10px;
+      border-radius: var(--radius-md);
+      background: #05040a;
+      border: 1px solid rgba(124, 58, 237, 0.35);
+      flex-shrink: 0;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .brand-lockup-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+      box-shadow: 0 8px 22px rgba(109, 40, 217, 0.25);
+    }
+
+    .brand-logo-svg { display: block; width: auto; flex-shrink: 0; overflow: visible; }
+    .brand-logo-nav { height: 64px; }
+    .brand-logo-hero { height: 112px; }
+    .brand-logo-modal { height: 104px; }
+    .brand-logo-footer { height: 98px; }
+
+    .stacked-logo-wrapper {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .stacked-logo-wrapper svg { display: block; overflow: visible; flex-shrink: 0; }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .nav-btn {
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover { color: var(--text-primary); background: rgba(124, 58, 237, 0.12); }
+    .nav-btn.active { color: var(--text-primary); background: rgba(124, 58, 237, 0.22); border-color: var(--border-strong); }
+
+    .user-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .manage-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--purple-primary), var(--purple-accent));
+      color: #ffffff;
+      font-size: 0.66rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, var(--purple-primary), var(--purple-accent));
+      color: #ffffff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(124, 58, 237, 0.35);
+      transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+      box-shadow: 0 12px 26px rgba(147, 51, 234, 0.45);
+    }
+
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.83rem;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+
+    .btn-secondary:hover { border-color: var(--border-strong); background: rgba(124, 58, 237, 0.18); }
+    .btn-secondary.active-page-btn { border-color: var(--purple-wordmark); background: rgba(124, 58, 237, 0.28); color: #ffffff; }
+
+    .btn-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      color: #fca5a5;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+
+    .btn-danger:hover { background: rgba(239, 68, 68, 0.28); color: #ffffff; }
+    .btn-danger.active-page-btn { background: rgba(239, 68, 68, 0.34); border-color: #f87171; color: #ffffff; }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; }
+
+    .input-field, .select-field, .textarea-field {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .input-field:focus, .select-field:focus, .textarea-field:focus {
+      outline: none;
+      border-color: var(--purple-wordmark);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.22);
+    }
+
+    main { padding: 28px 0 64px; }
+
+    .hero-card {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.24), rgba(19, 17, 31, 0.96)), var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 34px 30px;
+      box-shadow: var(--shadow-card), var(--shadow-glow);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .hero-copy-col { flex: 1 1 540px; }
+
+    .hero-crest-col {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 28px;
+      border-radius: var(--radius-lg);
+      background: #05040a;
+      border: 1px solid var(--border-strong);
+      box-shadow: inset 0 0 28px rgba(109, 40, 217, 0.22), 0 12px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      padding: 6px 15px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.18);
+      border: 1px solid var(--border-strong);
+      color: var(--purple-light);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.7rem, 3.6vw, 2.55rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle { max-width: 780px; color: var(--text-secondary); font-size: 0.96rem; line-height: 1.62; }
+
+    .management-bar {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.22), rgba(27, 24, 44, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .management-bar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .filter-tabs { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+
+    .filter-tab {
+      padding: 9px 17px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.83rem;
+      font-weight: 700;
+      transition: all 0.16s ease;
+    }
+
+    .filter-tab:hover { border-color: var(--border-strong); color: var(--text-primary); }
+    .filter-tab.active { background: linear-gradient(135deg, var(--purple-primary), var(--purple-accent)); border-color: transparent; color: #ffffff; }
+
+    .collection-section { margin-bottom: 44px; }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-title { font-size: 1.48rem; font-weight: 800; letter-spacing: -0.015em; }
+    .section-subtitle { font-size: 0.84rem; color: var(--text-secondary); margin-top: 2px; }
+
+    .count-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.18);
+      border: 1px solid var(--border-subtle);
+      color: var(--purple-light);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .empty-category-card {
+      background: var(--bg-card);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 38px 22px;
+      text-align: center;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 22px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .product-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 4 / 4.2;
+      background: #0b0914;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-media img, .card-media svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .card-badge-top-left {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(9, 8, 15, 0.86);
+      border: 1px solid var(--border-strong);
+      color: var(--purple-light);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .card-badge-top-right {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.92);
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .card-thumbs-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 10px 12px 0; }
+
+    .mini-thumb-btn {
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: #0d0b18;
+      padding: 0;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .mini-thumb-btn.active { border-color: var(--purple-wordmark); transform: scale(1.03); }
+    .mini-thumb-btn img, .mini-thumb-btn svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .card-body { padding: 14px 16px 18px; display: flex; flex-direction: column; flex: 1; }
+    .card-title { font-size: 1.06rem; font-weight: 800; margin-bottom: 4px; }
+    .card-fabric { font-size: 0.79rem; color: var(--text-secondary); margin-bottom: 10px; }
+    .card-partner-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
+
+    .partner-mini-pill {
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(124, 58, 237, 0.14);
+      border: 1px solid var(--border-subtle);
+      color: var(--purple-light);
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .card-price { font-size: 1.16rem; font-weight: 900; color: var(--text-primary); }
+
+    .card-manage-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .buy-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    @media (max-width: 860px) { .buy-layout { grid-template-columns: 1fr; } }
+
+    .gallery-stage {
+      position: relative;
+      aspect-ratio: 4 / 4.2;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: #0b0914;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .gallery-stage img, .gallery-stage svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .gallery-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: rgba(9, 8, 15, 0.88);
+      border: 1px solid var(--border-strong);
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gallery-nav-btn.prev { left: 12px; }
+    .gallery-nav-btn.next { right: 12px; }
+
+    .gallery-counter {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(9, 8, 15, 0.88);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--purple-light);
+    }
+
+    .gallery-thumbs-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 12px; }
+
+    .gallery-thumb-item {
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 2px solid var(--border-subtle);
+      background: #0d0b18;
+      padding: 0;
+    }
+
+    .gallery-thumb-item.active { border-color: var(--purple-wordmark); box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.35); }
+    .gallery-thumb-item img, .gallery-thumb-item svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .size-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+    .size-pill {
+      min-width: 48px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .size-pill.active { background: rgba(124, 58, 237, 0.26); border-color: var(--purple-wordmark); color: #ffffff; }
+
+    .partners-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; margin-top: 12px; }
+
+    .partner-redirect-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.22), rgba(14, 12, 24, 0.96));
+      border: 1px solid var(--border-strong);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .partner-redirect-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--purple-light);
+      box-shadow: 0 10px 24px rgba(124, 58, 237, 0.28);
+    }
+
+    .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 24px; align-items: start; }
+    @media (max-width: 820px) { .contact-grid { grid-template-columns: 1fr; } }
+
+    .contact-info-card {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.24), rgba(19, 17, 31, 0.96)), var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .confirm-banner {
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .inbox-panel {
+      margin-top: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .inbox-item-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .admin-page-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 26px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .search-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1 1 320px;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input-wrap input {
+      padding-left: 38px;
+      padding-right: 36px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      color: var(--purple-light);
+      font-size: 0.92rem;
+      pointer-events: none;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 10px;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+
+    .search-clear-btn:hover {
+      color: #ffffff;
+      background: rgba(124, 58, 237, 0.25);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 4, 10, 0.84);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-panel.narrow { max-width: 460px; }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .auth-tabs-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 5px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+    }
+
+    .auth-tab-btn {
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      transition: all 0.16s ease;
+    }
+
+    .auth-tab-btn:hover { color: var(--text-primary); }
+
+    .auth-tab-btn.active {
+      background: linear-gradient(135deg, var(--purple-primary), var(--purple-accent));
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+    }
+
+    .auth-feedback-text { font-size: 0.8rem; font-weight: 600; margin-bottom: 12px; min-height: 18px; }
+    .auth-feedback-text.error { color: #fca5a5; }
+    .auth-feedback-text.success { color: #6ee7b7; }
+
+    .forgot-link-btn {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--purple-light);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .forgot-link-btn:hover { color: #ffffff; }
+
+    .lockout-card {
+      padding: 24px 18px;
+      border-radius: var(--radius-lg);
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      text-align: center;
+    }
+
+    .id-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+    }
+
+    .id-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      text-align: left;
+    }
+
+    .id-table th, .id-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      vertical-align: middle;
+    }
+
+    .id-table th {
+      background: var(--bg-elevated);
+      color: var(--purple-light);
+      font-weight: 800;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .id-table tr:last-child td { border-bottom: none; }
+
+    .code-chip {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(124, 58, 237, 0.18);
+      border: 1px solid var(--border-subtle);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      color: #ffffff;
+    }
+
+    .code-chip.danger {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .two-col-grid { grid-template-columns: 1fr; } }
+
+    .photo-slot-row {
+      display: grid;
+      grid-template-columns: 56px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+    }
+
+    .photo-slot-preview {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: #09080f;
+    }
+
+    .photo-slot-preview img, .photo-slot-preview svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .partner-edit-row {
+      display: grid;
+      grid-template-columns: 0.9fr 1.4fr auto;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 560px) { .partner-edit-row { grid-template-columns: 1fr; } }
+
+    .site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background: #05040a;
+      padding: 38px 0 44px;
+      text-align: center;
+    }
+
+    .toast-stack {
+      position: fixed;
+      top: 90px;
+      right: 18px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+
+    .toast-item {
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.83rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-card);
+    }
+
+    .toast-item.success { border-color: rgba(16, 185, 129, 0.72); }
+    .toast-item.error { border-color: rgba(239, 68, 68, 0.72); }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <button type="button" class="brand-lockup-btn" data-action="nav" data-id="collection" aria-label="Purple Trove Home">
+        <span id="navbar-logo-slot" class="stacked-logo-wrapper"></span>
+      </button>
+
+      <nav class="nav-actions" aria-label="Primary Navigation">
+        <button type="button" class="nav-btn active" data-action="nav" data-id="collection">Collection</button>
+        <button type="button" class="nav-btn" data-action="nav" data-id="contact">Contact Us</button>
+        <div id="nav-auth-slot" style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;"></div>
+      </nav>
+    </div>
+  </header>
+
+  <div id="toast-container" class="toast-stack"></div>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- VIEW 1: COLLECTION PAGE                                             -->
+    <!-- =================================================================== -->
+    <section id="view-collection" class="container">
+      <div class="hero-card">
+        <div class="hero-copy-col">
+          <span id="hero-eyebrow-text" class="hero-eyebrow">DRESS ELITE</span>
+          <h1 id="hero-title-text" class="hero-title">Purple Trove Official Collection</h1>
+          <p id="hero-subtitle-text" class="hero-subtitle">
+            Explore heavyweight Men's T-Shirts and tailored Polo T-Shirts with 5 studio photo angles per item. Switch angles right on the card or tap Buy Now to inspect the full gallery and shop via Amazon or Flipkart.
+          </p>
+        </div>
+        <div id="hero-crest-logo" class="hero-crest-col" aria-hidden="true"></div>
+      </div>
+
+      <div id="management-control-bar" class="management-bar hidden">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <strong style="font-size:0.95rem;">Storefront Management</strong>
+            <span class="manage-badge">Manage</span>
+          </div>
+          <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px;">
+            Manage collection headings, hero copy, and catalog products.
+          </p>
+        </div>
+        <div class="management-bar-actions">
+          <button type="button" class="btn-primary" data-action="open-add-category">+ Add Collection Heading</button>
+          <button type="button" class="btn-secondary" data-action="open-edit-hero">Edit Hero Text</button>
+          <button type="button" class="btn-danger" data-action="open-delete-all">Delete Everything</button>
+        </div>
+      </div>
+
+      <div id="category-filter-tabs" class="filter-tabs"></div>
+      <div id="collection-sections-container"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 2: BUY NOW PRODUCT GALLERY PAGE                                -->
+    <!-- =================================================================== -->
+    <section id="view-product-buy" class="container hidden">
+      <div style="margin-bottom:18px;">
+        <button type="button" class="btn-secondary" data-action="nav" data-id="collection">← Back to Collection</button>
+      </div>
+      <div id="buy-now-content"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 3: CONTACT US PAGE                                             -->
+    <!-- =================================================================== -->
+    <section id="view-contact" class="container hidden">
+      <div style="margin-bottom:24px;">
+        <span class="hero-eyebrow">PURPLE TROVE CONCIERGE</span>
+        <h1 class="hero-title">Contact Us</h1>
+      </div>
+
+      <div class="contact-grid">
+        <div id="official-domain-card-container"></div>
+
+        <div style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:var(--radius-xl);padding:26px;box-shadow:var(--shadow-card);">
+          <span class="hero-eyebrow">DIRECT INQUIRY</span>
+          <h2 style="font-size:1.3rem;font-weight:800;margin-bottom:4px;">Contact Us</h2>
+          <p style="font-size:0.84rem;color:var(--text-secondary);margin-bottom:18px;">
+            Have a question about our collections, sizing, or official storefronts? Send us a message below.
+          </p>
+
+          <div id="contact-confirm-banner" class="confirm-banner hidden"></div>
+
+          <form id="form-contact-inquiry" data-form="contact-inquiry">
+            <div class="form-group">
+              <label for="contact-name-input" class="form-label">Name *</label>
+              <input id="contact-name-input" type="text" required class="input-field" placeholder="Enter your name" />
+            </div>
+
+            <div class="form-group">
+              <label for="contact-email-input" class="form-label">Email ID *</label>
+              <input id="contact-email-input" type="email" required class="input-field" placeholder="Enter your email address" />
+            </div>
+
+            <div class="form-group">
+              <label for="contact-topic-select" class="form-label">Topic *</label>
+              <select id="contact-topic-select" class="select-field">
+                <option value="Order Assistance">Order Assistance</option>
+                <option value="Sizing &amp; Fit Query">Sizing &amp; Fit Query</option>
+                <option value="Catalog &amp; Product Inquiry">Catalog &amp; Product Inquiry</option>
+                <option value="Bulk / Wholesale Inquiry">Bulk / Wholesale Inquiry</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="contact-message-input" class="form-label">Message *</label>
+              <textarea id="contact-message-input" rows="4" required class="textarea-field" placeholder="Write your message here..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width:100%;padding:12px;">Send Message</button>
+          </form>
+        </div>
+      </div>
+
+      <div id="owner-messages-inbox" class="inbox-panel hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--border-subtle);">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <h2 style="font-size:1.15rem;font-weight:800;">Submitted Inquiries</h2>
+              <span class="manage-badge">Inbox</span>
+            </div>
+            <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px;">
+              Customer messages received via Contact Us.
+            </p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span id="inbox-count-badge" class="count-badge">0 Messages</span>
+            <button type="button" class="btn-danger" data-action="clear-all-inquiries">Clear All</button>
+          </div>
+        </div>
+        <div id="owner-messages-list"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 4: SEPARATE PAGE - REGISTERED ID & PASSWORDS (ADMIN ONLY)      -->
+    <!-- =================================================================== -->
+    <section id="view-id-accounts" class="container hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+        <button type="button" class="btn-secondary" data-action="nav" data-id="collection">← Back to Collection</button>
+        <button type="button" class="btn-danger" data-action="nav" data-id="wrong-passwords">Go to Wrong Password Page →</button>
+      </div>
+
+      <div class="admin-page-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="hero-eyebrow" style="margin:0;">ADMIN DIRECTORY</span>
+              <span class="manage-badge">mukunthpranav@gmail.com</span>
+            </div>
+            <h1 style="font-size:1.65rem;font-weight:900;margin-top:8px;">All Registered Account IDs &amp; Passwords</h1>
+            <p style="font-size:0.84rem;color:var(--text-secondary);">
+              Complete list of created member accounts with Name, Account ID (Mail ID), and Password.
+            </p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span id="id-users-count-badge" class="count-badge">0 Accounts</span>
+            <button type="button" class="btn-danger" data-action="clear-registered-users">Clear All Accounts</button>
+          </div>
+        </div>
+
+        <!-- Live Search Bar for Registered Accounts -->
+        <div class="search-toolbar">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="search-id-accounts-input"
+              class="input-field"
+              placeholder="Search by Name, Mail ID, or Password..."
+              data-search-target="id-accounts"
+            />
+            <button type="button" class="search-clear-btn hidden" id="clear-search-id-btn" data-action="clear-search" data-id="id-accounts" title="Clear search">✕</button>
+          </div>
+          <span id="id-search-status" style="font-size:0.78rem;color:var(--text-secondary);font-weight:600;"></span>
+        </div>
+
+        <div id="id-users-list-container"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- VIEW 5: SEPARATE PAGE - WRONG PASSWORD LOG (ADMIN ONLY)             -->
+    <!-- =================================================================== -->
+    <section id="view-wrong-passwords" class="container hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px;">
+        <button type="button" class="btn-secondary" data-action="nav" data-id="collection">← Back to Collection</button>
+        <button type="button" class="btn-primary" data-action="nav" data-id="id-accounts">← Go to ID &amp; Passwords Page</button>
+      </div>
+
+      <div class="admin-page-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="hero-eyebrow" style="margin:0;">SECURITY AUDIT</span>
+              <span class="manage-badge">mukunthpranav@gmail.com</span>
+            </div>
+            <h1 style="font-size:1.65rem;font-weight:900;margin-top:8px;">Wrong Password Attempts</h1>
+            <p style="font-size:0.84rem;color:var(--text-secondary);">
+              Every failed sign-in attempt showing Name, Mail ID entered, and the wrong password typed.
+            </p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span id="id-wrong-count-badge" class="count-badge">0 Attempts</span>
+            <button type="button" class="btn-danger" data-action="clear-wrong-attempts">Clear Wrong Log</button>
+          </div>
+        </div>
+
+        <!-- Live Search Bar for Wrong Passwords -->
+        <div class="search-toolbar">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input
+              type="text"
+              id="search-wrong-passwords-input"
+              class="input-field"
+              placeholder="Search by Name, Mail ID, or Wrong Password..."
+              data-search-target="wrong-passwords"
+            />
+            <button type="button" class="search-clear-btn hidden" id="clear-search-wrong-btn" data-action="clear-search" data-id="wrong-passwords" title="Clear search">✕</button>
+          </div>
+          <span id="wrong-search-status" style="font-size:0.78rem;color:var(--text-secondary);font-weight:600;"></span>
+        </div>
+
+        <div id="id-wrong-list-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div id="footer-stacked-logo" class="stacked-logo-wrapper" style="margin-bottom:12px;"></div>
+      <p style="font-size:0.78rem;color:var(--purple-light);font-weight:800;letter-spacing:0.24em;text-transform:uppercase;">
+        DRESS ELITE
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: ACCOUNT ACCESS -->
+  <div id="modal-login" class="modal-backdrop hidden">
+    <div class="modal-panel narrow">
+      <div class="modal-header" style="border-bottom:none;padding-bottom:0;margin-bottom:6px;">
+        <span class="hero-eyebrow" style="margin:0;">ACCOUNT ACCESS</span>
+        <button type="button" class="btn-secondary" style="padding:5px 10px;" data-action="close-modal" data-id="modal-login">✕</button>
+      </div>
+
+      <div style="text-align:center;margin-bottom:16px;">
+        <div id="login-stacked-logo" class="stacked-logo-wrapper" style="margin-bottom:8px;padding:10px 18px;border-radius:16px;background:#05040a;border:1px solid rgba(124,58,237,0.35);"></div>
+        <h2 id="auth-modal-heading" style="font-size:1.32rem;font-weight:900;margin-bottom:4px;">Welcome to Purple Trove</h2>
+        <p id="auth-modal-subheading" style="font-size:0.81rem;color:var(--text-secondary);">
+          Sign in to your account or create a new member profile.
+        </p>
+      </div>
+
+      <div id="auth-tabs-bar" class="auth-tabs-bar">
+        <button type="button" id="tab-btn-signin" class="auth-tab-btn active" data-action="switch-auth-tab" data-id="signin">Sign In</button>
+        <button type="button" id="tab-btn-signup" class="auth-tab-btn" data-action="switch-auth-tab" data-id="signup">Create New</button>
+      </div>
+
+      <div id="auth-view-signin">
+        <form id="form-auth-signin" data-form="auth-signin">
+          <div class="form-group">
+            <label for="signin-email-input" class="form-label">Account Name (Mail ID) *</label>
+            <input id="signin-email-input" type="email" required class="input-field" placeholder="Enter your Mail ID" />
+          </div>
+
+          <div class="form-group">
+            <label for="signin-password-input" class="form-label">Password *</label>
+            <input id="signin-password-input" type="password" required class="input-field" placeholder="Enter your password" />
+          </div>
+
+          <p id="signin-error-msg" class="auth-feedback-text error"></p>
+
+          <button type="submit" id="btn-signin-submit" class="btn-primary" style="width:100%;padding:12px;">Sign In</button>
+
+          <div style="text-align:center;">
+            <button type="button" class="forgot-link-btn" data-action="open-forgot-password">Forgot Password?</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="auth-view-signup" class="hidden">
+        <form id="form-auth-signup" data-form="auth-signup">
+          <div class="form-group">
+            <label for="signup-name-input" class="form-label">Name *</label>
+            <input id="signup-name-input" type="text" required class="input-field" placeholder="Enter your full name" />
+          </div>
+
+          <div class="form-group">
+            <label for="signup-email-input" class="form-label">Mail ID (Account Name) *</label>
+            <input id="signup-email-input" type="email" required class="input-field" placeholder="you@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="signup-password-input" class="form-label">Password *</label>
+            <input id="signup-password-input" type="password" required class="input-field" placeholder="Create a password" />
+          </div>
+
+          <div class="form-group">
+            <label for="signup-confirm-input" class="form-label">Re-enter your password *</label>
+            <input id="signup-confirm-input" type="password" required class="input-field" placeholder="Re-enter your password" />
+          </div>
+
+          <p id="signup-status-msg" class="auth-feedback-text"></p>
+
+          <button type="submit" id="btn-signup-submit" class="btn-primary" style="width:100%;padding:12px;">Save</button>
+        </form>
+      </div>
+
+      <div id="auth-view-forgot" class="hidden">
+        <form id="form-auth-forgot" data-form="auth-forgot">
+          <div class="form-group">
+            <label for="forgot-email-input" class="form-label">Registered Mail ID *</label>
+            <input id="forgot-email-input" type="email" required class="input-field" placeholder="Enter your registered Mail ID" />
+          </div>
+
+          <p id="forgot-status-msg" class="auth-feedback-text success"></p>
+
+          <button type="submit" id="btn-forgot-submit" class="btn-primary" style="width:100%;padding:12px;">Request Password</button>
+
+          <div style="text-align:center;margin-top:12px;">
+            <button type="button" class="btn-secondary" style="font-size:0.78rem;" data-action="switch-auth-tab" data-id="signin">← Back to Sign In</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="auth-view-lockout" class="hidden">
+        <div class="lockout-card">
+          <h3 style="font-size:1.1rem;font-weight:800;color:#fca5a5;margin-bottom:8px;">Sign In Temporarily Locked</h3>
+          <p style="font-size:0.92rem;line-height:1.55;color:var(--text-primary);font-weight:600;">
+            Thank you for trying. We will send you the password within 24 hours.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: ADD / EDIT COLLECTION HEADING -->
+  <div id="modal-category" class="modal-backdrop hidden">
+    <div class="modal-panel narrow">
+      <div class="modal-header">
+        <h3 id="modal-category-title" style="font-size:1.1rem;font-weight:800;">Add Collection Heading</h3>
+        <button type="button" class="btn-secondary" style="padding:5px 10px;" data-action="close-modal" data-id="modal-category">✕</button>
+      </div>
+      <form id="form-save-category" data-form="save-category">
+        <input type="hidden" id="edit-category-id" />
+        <div class="form-group">
+          <label for="category-title-input" class="form-label">Collection Heading Name *</label>
+          <input id="category-title-input" type="text" required class="input-field" placeholder="e.g., Oversized Hoodies" />
+        </div>
+        <div class="form-group">
+          <label for="category-subtitle-input" class="form-label">Subtitle / Description</label>
+          <input id="category-subtitle-input" type="text" class="input-field" placeholder="e.g., Heavyweight fleece drop-shoulder silhouettes" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:12px;border-top:1px solid var(--border-subtle);">
+          <button type="button" class="btn-secondary" data-action="close-modal" data-id="modal-category">Cancel</button>
+          <button type="submit" class="btn-primary">Save Heading</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ADD / EDIT PRODUCT -->
+  <div id="modal-product" class="modal-backdrop hidden">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <h3 id="modal-product-title" style="font-size:1.15rem;font-weight:800;">Add New Product</h3>
+          <p style="font-size:0.75rem;color:var(--text-secondary);">Configure 5 studio photo slots and official storefront delivery partners</p>
+        </div>
+        <button type="button" class="btn-secondary" style="padding:5px 10px;" data-action="close-modal" data-id="modal-product">✕</button>
+      </div>
+
+      <form id="form-save-product" data-form="save-product">
+        <input type="hidden" id="edit-product-id" />
+
+        <div class="two-col-grid">
+          <div class="form-group">
+            <label for="prod-title-input" class="form-label">Product Name *</label>
+            <input id="prod-title-input" type="text" required class="input-field" placeholder="e.g., Obsidian Heavyweight Tee" />
+          </div>
+          <div class="form-group">
+            <label for="prod-category-select" class="form-label">Collection Heading *</label>
+            <select id="prod-category-select" required class="select-field"></select>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="form-group">
+            <label for="prod-price-input" class="form-label">Price (INR ₹) *</label>
+            <input id="prod-price-input" type="number" min="0" step="1" required class="input-field" placeholder="1499" />
+          </div>
+          <div class="form-group">
+            <label for="prod-badge-input" class="form-label">Badge</label>
+            <input id="prod-badge-input" type="text" class="input-field" placeholder="New Arrival" />
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="form-group">
+            <label for="prod-fabric-input" class="form-label">Fabric Specs</label>
+            <input id="prod-fabric-input" type="text" class="input-field" placeholder="240 GSM 100% Combed Cotton" />
+          </div>
+          <div class="form-group">
+            <label for="prod-sizes-input" class="form-label">Available Sizes (comma-separated)</label>
+            <input id="prod-sizes-input" type="text" class="input-field" value="S, M, L, XL, XXL" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="prod-desc-input" class="form-label">Description</label>
+          <textarea id="prod-desc-input" rows="2" class="textarea-field" placeholder="Tailored fit, bio-washed finish, signature Purple Trove emblem..."></textarea>
+        </div>
+
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border-subtle);">
+          <span class="form-label" style="color:var(--purple-light);font-size:0.84rem;margin-bottom:8px;">
+            5 Studio Photo Slots (Paste Image URL or Upload File)
+          </span>
+          <div id="prod-photo-slots-container"></div>
+        </div>
+
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border-subtle);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <span class="form-label" style="color:var(--purple-light);font-size:0.84rem;margin:0;">
+              Delivery &amp; Storefront Partners
+            </span>
+            <button type="button" class="btn-primary" style="padding:5px 11px;font-size:0.75rem;" data-action="add-delivery-partner">
+              + Add Delivery Partner
+            </button>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+            <span style="font-size:0.72rem;color:var(--text-secondary);">Quick Add:</span>
+            <button type="button" class="btn-secondary" style="padding:4px 10px;font-size:0.72rem;" data-action="quick-add-partner" data-id="Amazon">+ Amazon</button>
+            <button type="button" class="btn-secondary" style="padding:4px 10px;font-size:0.72rem;" data-action="quick-add-partner" data-id="Flipkart">+ Flipkart</button>
+            <button type="button" class="btn-secondary" style="padding:4px 10px;font-size:0.72rem;" data-action="quick-add-partner" data-id="Myntra">+ Myntra</button>
+            <button type="button" class="btn-secondary" style="padding:4px 10px;font-size:0.72rem;" data-action="quick-add-partner" data-id="Ajio">+ Ajio</button>
+          </div>
+          <div id="prod-partners-container"></div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:14px;margin-top:14px;border-top:1px solid var(--border-subtle);">
+          <button type="button" class="btn-secondary" data-action="close-modal" data-id="modal-product">Cancel</button>
+          <button type="submit" class="btn-primary">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 4: EDIT HERO TEXT -->
+  <div id="modal-edit-hero" class="modal-backdrop hidden">
+    <div class="modal-panel narrow">
+      <div class="modal-header">
+        <h3 style="font-size:1.1rem;font-weight:800;">Edit Hero Banner Text</h3>
+        <button type="button" class="btn-secondary" style="padding:5px 10px;" data-action="close-modal" data-id="modal-edit-hero">✕</button>
+      </div>
+      <form id="form-save-hero" data-form="save-hero">
+        <div class="form-group">
+          <label for="hero-eyebrow-input" class="form-label">Eyebrow Tagline *</label>
+          <input id="hero-eyebrow-input" type="text" required class="input-field" />
+        </div>
+        <div class="form-group">
+          <label for="hero-title-input" class="form-label">Main Hero Title *</label>
+          <input id="hero-title-input" type="text" required class="input-field" />
+        </div>
+        <div class="form-group">
+          <label for="hero-subtitle-input" class="form-label">Hero Description *</label>
+          <textarea id="hero-subtitle-input" rows="3" required class="textarea-field"></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:12px;border-top:1px solid var(--border-subtle);">
+          <button type="button" class="btn-secondary" data-action="close-modal" data-id="modal-edit-hero">Cancel</button>
+          <button type="submit" class="btn-primary">Update Hero</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 5: EDIT OFFICIAL DOMAIN CARD -->
+  <div id="modal-edit-domain" class="modal-backdrop hidden">
+    <div class="modal-panel narrow">
+      <div class="modal-header">
+        <h3 style="font-size:1.1rem;font-weight:800;">Edit Official Domain Card</h3>
+        <button type="button" class="btn-secondary" style="padding:5px 10px;" data-action="close-modal" data-id="modal-edit-domain">✕</button>
+      </div>
+      <form id="form-save-domain" data-form="save-domain">
+        <div class="form-group">
+          <label for="domain-title-input" class="form-label">Card Title *</label>
+          <input id="domain-title-input" type="text" required class="input-field" />
+        </div>
+        <div class="form-group">
+          <label for="domain-url-input" class="form-label">Official Domain URL *</label>
+          <input id="domain-url-input" type="text" required class="input-field" />
+        </div>
+        <div class="form-group">
+          <label for="domain-btn-input" class="form-label">Button Label *</label>
+          <input id="domain-btn-input" type="text" required class="input-field" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:12px;border-top:1px solid var(--border-subtle);">
+          <button type="button" class="btn-secondary" data-action="close-modal" data-id="modal-edit-domain">Cancel</button>
+          <button type="submit" class="btn-primary">Save Domain Card</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 6: CONFIRMATION DIALOG -->
+  <div id="modal-confirm" class="modal-backdrop hidden">
+    <div class="modal-panel narrow">
+      <div class="modal-header">
+        <h3 id="confirm-modal-title" style="font-size:1.1rem;font-weight:800;color:#fca5a5;">Confirm Action</h3>
+        <button type="button" class="btn-secondary" style="padding:5px 10px;" data-action="close-modal" data-id="modal-confirm">✕</button>
+      </div>
+      <p id="confirm-modal-message" style="font-size:0.86rem;color:var(--text-secondary);margin-bottom:18px;"></p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" class="btn-secondary" data-action="close-modal" data-id="modal-confirm">Cancel</button>
+        <button type="button" id="confirm-modal-proceed-btn" class="btn-danger" data-action="execute-confirmed-action">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ===================================================================
+      // 1. SANDBOX-PROOF STORAGE HELPER
+      // ===================================================================
+      const memoryStore = {};
+      const safeStorage = {
+        getItem(key) {
+          try {
+            const ls = window['localStorage'];
+            if (ls) return ls.getItem(key);
+          } catch (e) {}
+          return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+        },
+        setItem(key, value) {
+          const str = String(value);
+          memoryStore[key] = str;
+          try {
+            const ls = window['localStorage'];
+            if (ls) ls.setItem(key, str);
+          } catch (e) {}
+        },
+        removeItem(key) {
+          delete memoryStore[key];
+          try {
+            const ls = window['localStorage'];
+            if (ls) ls.removeItem(key);
+          } catch (e) {}
+        }
+      };
+
+      // ===================================================================
+      // 2. BRAND LOGO SVG RENDERER
+      // ===================================================================
+      function renderBrandLogoSVG(sizeClass) {
+        const cls = sizeClass ? `brand-logo-svg ${sizeClass}` : 'brand-logo-svg brand-logo-nav';
+        const uid = `pt-grad-${Math.random().toString(36).slice(2, 8)}`;
+
+        return `
+          <svg class="${cls}" viewBox="0 0 220 186" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Purple Trove Official Logo">
+            <defs>
+              <linearGradient id="${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#7C3AED" />
+                <stop offset="50%" stop-color="#6D28D9" />
+                <stop offset="100%" stop-color="#5B21B6" />
+              </linearGradient>
+            </defs>
+            <path d="M 42 10 H 178 V 28 H 162 V 22 H 58 V 28 H 42 Z" fill="url(#${uid})" />
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M 42 33 H 96 C 115 33 125 44 125 61 C 125 78 115 89 96 89 H 58 V 104 L 42 112 Z M 58 47 V 75 H 93 C 103 75 109 69 109 61 C 109 53 103 47 93 47 H 58 Z"
+              fill="url(#${uid})"
+            />
+            <path d="M 109 33 H 178 V 47 H 151 V 109 L 135 115 V 47 H 121 Z" fill="url(#${uid})" />
+            <path d="M 162 53 H 178 V 106 C 178 116 172 122 160 127 L 110 146 L 42 120 L 58 112 L 110 132 L 153 115 C 160 112 162 108 162 101 Z" fill="url(#${uid})" />
+            <text
+              x="110"
+              y="176"
+              text-anchor="middle"
+              fill="url(#${uid})"
+              stroke="url(#${uid})"
+              stroke-width="0.65"
+              stroke-linejoin="round"
+              paint-order="stroke fill"
+              font-family="Georgia, 'Times New Roman', serif"
+              font-style="italic"
+              font-weight="800"
+              font-size="31"
+              letter-spacing="-0.3"
+            >Purple Trove</text>
+          </svg>
+        `;
+      }
+
+      // ===================================================================
+      // 3. CONSTANTS, ADMIN CREDENTIALS & DEFAULT CLEAN STATE
+      // ===================================================================
+      const OWNER_EMAIL = 'mukunthpranav@gmail.com';
+      const OWNER_PASSWORD = 'motouser@123';
+      const STORAGE_KEY = 'purple_trove_storefront_v14';
+      const LEGACY_EYEBROW_STR = 'HTTPS://PURPLE-TROVE.COM/ • LUXURY STREETWEAR & POLOS';
+      const WA_BASE = 'https://wa.me/91';
+      const WA_DEST = '8903143255';
+
+      function buildWhatsAppUrl(name, email, topic, message) {
+        const text = [
+          'Hello Purple Trove,',
+          `Name: ${name}`,
+          `Email ID: ${email}`,
+          `Topic: ${topic}`,
+          `Message: ${message}`
+        ].join('\n');
+        return `${WA_BASE}${WA_DEST}?text=${encodeURIComponent(text)}`;
+      }
+
+      const PHOTO_ANGLE_LABELS = [
+        'Angle 1 • Front View',
+        'Angle 2 • Back View',
+        'Angle 3 • Collar & Weave',
+        'Angle 4 • Sleeve Detail',
+        'Angle 5 • Flat-Lay & Tag'
+      ];
+
+      const DEFAULT_HERO = {
+        eyebrow: 'DRESS ELITE',
+        title: 'Purple Trove Official Collection',
+        subtitle: "Explore heavyweight Men's T-Shirts and tailored Polo T-Shirts with 5 studio photo angles per item. Switch angles right on the card or tap Buy Now to inspect the full gallery and shop via Amazon or Flipkart."
+      };
+
+      const DEFAULT_CATEGORIES = [
+        {
+          id: 'cat-mens-tshirts',
+          title: "Men's T-Shirts",
+          subtitle: 'Heavyweight combed cotton streetwear tees'
+        },
+        {
+          id: 'cat-polo-tshirts',
+          title: 'Polo T-Shirts',
+          subtitle: 'Tailored luxury piqué and knit polo shirts'
+        }
+      ];
+
+      const DEFAULT_DOMAIN_CARD = {
+        title: 'Official Domain',
+        url: 'https://purple-trove.com/',
+        buttonText: 'Visit Website'
+      };
+
+      function containsDisallowedContactText(value) {
+        if (!value) return false;
+        const lower = String(value).toLowerCase();
+        if (lower.includes('whatsapp') || lower.includes('wa.me') || lower.includes('8903143255')) return true;
+        if (lower.includes('support@purple-trove.com') || lower.includes('tiruppur')) return true;
+        return false;
+      }
+
+      function normalizePartnerUrl(rawUrl) {
+        const trimmed = String(rawUrl || '').trim();
+        if (!trimmed) return '';
+        if (/^https?:\/\//i.test(trimmed)) return trimmed;
+        return `https://${trimmed}`;
+      }
+
+      function sanitizePartners(partners) {
+        if (!Array.isArray(partners)) return [];
+        return partners
+          .map((p) => ({
+            name: String((p && p.name) || '').trim(),
+            url: normalizePartnerUrl(p && p.url)
+          }))
+          .filter(
+            (p) =>
+              p.name.length > 0 &&
+              p.url.length > 0 &&
+              !containsDisallowedContactText(p.name) &&
+              !containsDisallowedContactText(p.url)
+          );
+      }
+
+      function sanitizeDomainCard(card) {
+        if (!card || typeof card !== 'object') return { ...DEFAULT_DOMAIN_CARD };
+        if (
+          containsDisallowedContactText(card.title) ||
+          containsDisallowedContactText(card.url) ||
+          containsDisallowedContactText(card.buttonText)
+        ) {
+          return { ...DEFAULT_DOMAIN_CARD };
+        }
+        return {
+          title: String(card.title || DEFAULT_DOMAIN_CARD.title).trim(),
+          url: normalizePartnerUrl(card.url || DEFAULT_DOMAIN_CARD.url),
+          buttonText: String(card.buttonText || DEFAULT_DOMAIN_CARD.buttonText).trim()
+        };
+      }
+
+      // ===================================================================
+      // 4. APPLICATION STATE
+      // ===================================================================
+      const state = {
+        currentView: 'collection',
+        currentUserEmail: null,
+        registeredUsers: [],
+        wrongPasswordAttempts: [],
+        failedLoginAttempts: 0,
+        idSearchQuery: '',
+        wrongSearchQuery: '',
+        hero: { ...DEFAULT_HERO },
+        categories: JSON.parse(JSON.stringify(DEFAULT_CATEGORIES)),
+        products: [],
+        domainCard: { ...DEFAULT_DOMAIN_CARD },
+        customerMessages: [],
+        activeFilterCategoryId: 'ALL',
+        cardSelectedAngle: {},
+        activeBuyProductId: null,
+        activeBuyAngle: 0,
+        selectedSize: 'L',
+        draftPhotos: ['', '', '', '', ''],
+        draftPartners: [],
+        pendingConfirm: null
+      };
+
+      function isOwner() {
+        return Boolean(state.currentUserEmail && state.currentUserEmail.toLowerCase() === OWNER_EMAIL);
+      }
+
+      function resolveUserNameByEmail(email) {
+        const cleanEmail = String(email || '').trim().toLowerCase();
+        if (!cleanEmail) return 'Unknown';
+        if (cleanEmail === OWNER_EMAIL) return 'Mukunthpranav (Admin)';
+        const matched = (state.registeredUsers || []).find(
+          (u) => String(u.email || '').trim().toLowerCase() === cleanEmail
+        );
+        return matched && matched.name ? matched.name : 'Unregistered User';
+      }
+
+      function escapeHtml(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(message, type) {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const el = document.createElement('div');
+        el.className = `toast-item ${type || 'info'}`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 3600);
+      }
+
+      function openConfirmModal(title, message, proceedLabel, confirmType, confirmPayload) {
+        state.pendingConfirm = { type: confirmType, payload: confirmPayload || null };
+        const titleEl = document.getElementById('confirm-modal-title');
+        const msgEl = document.getElementById('confirm-modal-message');
+        const btnEl = document.getElementById('confirm-modal-proceed-btn');
+        const modalEl = document.getElementById('modal-confirm');
+        if (titleEl) titleEl.textContent = title;
+        if (msgEl) msgEl.textContent = message;
+        if (btnEl) btnEl.textContent = proceedLabel || 'Confirm';
+        if (modalEl) modalEl.classList.remove('hidden');
+      }
+
+      function triggerExternalLink(url) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+
+      // ===================================================================
+      // 5. STUDIO ANGLE PLACEHOLDER SVG & MEDIA ELEMENT BUILDER
+      // ===================================================================
+      function buildStudioPlaceholderSvg(angleIndex, title) {
+        const idx = Math.max(0, Math.min(4, Number(angleIndex) || 0));
+        const label = PHOTO_ANGLE_LABELS[idx] || `Angle ${idx + 1}`;
+        const safeTitle = escapeHtml((title || 'Purple Trove').slice(0, 28));
+
+        const silhouettes = [
+          `<path d="M95 72 L135 55 H165 L205 72 L230 112 L202 128 L190 105 V228 H110 V105 L98 128 L70 112 Z" fill="#1b182c" stroke="#7c3aed" stroke-width="3"/><text x="150" y="136" text-anchor="middle" fill="#c4b5fd" font-size="14" font-weight="800" font-family="sans-serif">PT</text>`,
+          `<path d="M95 72 L135 58 H165 L205 72 L230 112 L202 128 L190 105 V228 H110 V105 L98 128 L70 112 Z" fill="#161325" stroke="#9333ea" stroke-width="3"/><line x1="112" y1="88" x2="188" y2="88" stroke="#7c3aed" stroke-width="2.5"/><text x="150" y="142" text-anchor="middle" fill="#8b5cf6" font-size="11" font-weight="700" font-family="sans-serif" letter-spacing="2">PURPLE TROVE</text>`,
+          `<circle cx="150" cy="138" r="68" fill="#181528" stroke="#7c3aed" stroke-width="3"/><path d="M115 102 Q150 132 185 102" fill="none" stroke="#c4b5fd" stroke-width="4"/><rect x="132" y="122" width="36" height="16" rx="4" fill="#581c87"/><text x="150" y="133" text-anchor="middle" fill="#f8fafc" font-size="8" font-weight="800" font-family="sans-serif">PT STUDIO</text>`,
+          `<path d="M105 70 H195 L222 150 L175 168 L156 122 V222 H105 Z" fill="#19162b" stroke="#7c3aed" stroke-width="3"/><circle cx="188" cy="132" r="13" fill="#581c87" stroke="#c4b5fd" stroke-width="2"/><text x="188" y="136" text-anchor="middle" fill="#f8fafc" font-size="9" font-weight="800" font-family="sans-serif">PT</text>`,
+          `<rect x="85" y="75" width="130" height="145" rx="14" fill="#19162b" stroke="#7c3aed" stroke-width="3"/><rect x="162" y="96" width="28" height="44" rx="5" fill="#581c87" stroke="#c4b5fd" stroke-width="2"/><text x="176" y="121" text-anchor="middle" fill="#f8fafc" font-size="9" font-weight="800" font-family="sans-serif">PT</text>`
+        ];
+
+        return `
+          <svg viewBox="0 0 300 315" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(label)}">
+            <rect width="300" height="315" fill="#0d0b18"/>
+            <circle cx="150" cy="140" r="96" fill="rgba(124, 58, 237, 0.08)"/>
+            ${silhouettes[idx]}
+            <text x="150" y="264" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800" font-family="sans-serif">${escapeHtml(label)}</text>
+            <text x="150" y="283" text-anchor="middle" fill="#a1a1aa" font-size="10" font-weight="600" font-family="sans-serif">${safeTitle}</text>
+          </svg>
+        `;
+      }
+
+      function renderMediaElement(src, angleIndex, title) {
+        const cleanSrc = String(src || '').trim();
+        if (cleanSrc) {
+          return `<img src="${escapeHtml(cleanSrc)}" alt="${escapeHtml(title || 'Product')} - ${escapeHtml(PHOTO_ANGLE_LABELS[angleIndex] || '')}" loading="lazy" />`;
+        }
+        return buildStudioPlaceholderSvg(angleIndex, title);
+      }
+
+      // ===================================================================
+      // 6. PERSISTENCE (LOAD & SAVE)
+      // ===================================================================
+      function loadState() {
+        try {
+          const raw =
+            safeStorage.getItem(STORAGE_KEY) ||
+            safeStorage.getItem('purple_trove_storefront_v13') ||
+            safeStorage.getItem('purple_trove_storefront_v12') ||
+            safeStorage.getItem('purple_trove_storefront_v11');
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state.currentUserEmail = parsed.currentUserEmail ? String(parsed.currentUserEmail).trim().toLowerCase() : null;
+            state.registeredUsers = Array.isArray(parsed.registeredUsers) ? parsed.registeredUsers : [];
+            state.wrongPasswordAttempts = Array.isArray(parsed.wrongPasswordAttempts) ? parsed.wrongPasswordAttempts : [];
+            state.hero = parsed.hero ? { ...DEFAULT_HERO, ...parsed.hero } : { ...DEFAULT_HERO };
+            if (
+              !state.hero.eyebrow ||
+              String(state.hero.eyebrow).trim().toUpperCase() === LEGACY_EYEBROW_STR ||
+              String(state.hero.eyebrow).toUpperCase().includes('LUXURY STREETWEAR & POLOS')
+            ) {
+              state.hero.eyebrow = 'DRESS ELITE';
+            }
+            state.categories = Array.isArray(parsed.categories) && parsed.categories.length > 0
+              ? parsed.categories
+              : JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+            state.products = Array.isArray(parsed.products)
+              ? parsed.products.map((p) => ({
+                  ...p,
+                  photos: Array.isArray(p.photos) ? [0, 1, 2, 3, 4].map((i) => String(p.photos[i] || '').trim()) : ['', '', '', '', ''],
+                  partners: sanitizePartners(p.partners)
+                }))
+              : [];
+            state.domainCard = sanitizeDomainCard(parsed.domainCard);
+            state.customerMessages = Array.isArray(parsed.customerMessages) ? parsed.customerMessages : [];
+          }
+        } catch (e) {
+          state.hero = { ...DEFAULT_HERO };
+          state.categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+          state.products = [];
+          state.domainCard = { ...DEFAULT_DOMAIN_CARD };
+          state.customerMessages = [];
+          state.registeredUsers = [];
+          state.wrongPasswordAttempts = [];
+        }
+        saveState();
+      }
+
+      function saveState() {
+        state.domainCard = sanitizeDomainCard(state.domainCard);
+        state.products = state.products.map((p) => ({
+          ...p,
+          partners: sanitizePartners(p.partners)
+        }));
+        safeStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({
+            currentUserEmail: state.currentUserEmail,
+            registeredUsers: state.registeredUsers,
+            wrongPasswordAttempts: state.wrongPasswordAttempts,
+            hero: state.hero,
+            categories: state.categories,
+            products: state.products,
+            domainCard: state.domainCard,
+            customerMessages: state.customerMessages
+          })
+        );
+      }
+
+      // ===================================================================
+      // 7. SEPARATE PAGE RENDERERS: ID ACCOUNTS & WRONG PASSWORDS
+      // ===================================================================
+      function renderIdAccountsPage() {
+        if (!isOwner()) {
+          switchView('collection');
+          return;
+        }
+
+        const badge = document.getElementById('id-users-count-badge');
+        const container = document.getElementById('id-users-list-container');
+        const searchInput = document.getElementById('search-id-accounts-input');
+        const clearBtn = document.getElementById('clear-search-id-btn');
+        const statusText = document.getElementById('id-search-status');
+
+        const allUsers = state.registeredUsers || [];
+        const query = String(state.idSearchQuery || '').trim().toLowerCase();
+
+        if (searchInput && searchInput.value !== state.idSearchQuery) {
+          searchInput.value = state.idSearchQuery;
+        }
+        if (clearBtn) {
+          clearBtn.classList.toggle('hidden', query.length === 0);
+        }
+
+        const filteredUsers = query
+          ? allUsers.filter((u) => {
+              const nameMatch = String(u.name || '').toLowerCase().includes(query);
+              const emailMatch = String(u.email || '').toLowerCase().includes(query);
+              const passMatch = String(u.password || '').toLowerCase().includes(query);
+              return nameMatch || emailMatch || passMatch;
+            })
+          : allUsers;
+
+        if (badge) {
+          badge.textContent = `${allUsers.length} ${allUsers.length === 1 ? 'Account' : 'Accounts'}`;
+        }
+
+        if (statusText) {
+          statusText.textContent = query
+            ? `Showing ${filteredUsers.length} of ${allUsers.length} accounts`
+            : `Total: ${allUsers.length} registered`;
+        }
+
+        if (!container) return;
+
+        if (allUsers.length === 0) {
+          container.innerHTML = `
+            <div class="empty-category-card" style="padding:28px;">
+              <p style="font-size:0.9rem;color:var(--text-secondary);">No user accounts have been created yet.</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (filteredUsers.length === 0) {
+          container.innerHTML = `
+            <div class="empty-category-card" style="padding:28px;">
+              <p style="font-size:0.9rem;color:var(--text-secondary);">No accounts matched "<strong>${escapeHtml(state.idSearchQuery)}</strong>".</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="id-table-wrap">
+            <table class="id-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Account ID (Mail ID)</th>
+                  <th>Password</th>
+                  <th>Created</th>
+                  <th style="text-align:right;">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filteredUsers
+                  .map((u) => {
+                    const realIdx = allUsers.indexOf(u);
+                    return `
+                      <tr>
+                        <td><strong>${escapeHtml(u.name || '-')}</strong></td>
+                        <td>${escapeHtml(u.email)}</td>
+                        <td><span class="code-chip">${escapeHtml(u.password)}</span></td>
+                        <td style="font-size:0.78rem;color:var(--text-secondary);">${escapeHtml(u.createdAt || 'Saved')}</td>
+                        <td style="text-align:right;">
+                          <button type="button" class="btn-danger" style="padding:5px 10px;font-size:0.74rem;" data-action="delete-registered-user" data-id="${realIdx}">Delete</button>
+                        </td>
+                      </tr>
+                    `;
+                  })
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      function renderWrongPasswordsPage() {
+        if (!isOwner()) {
+          switchView('collection');
+          return;
+        }
+
+        const badge = document.getElementById('id-wrong-count-badge');
+        const container = document.getElementById('id-wrong-list-container');
+        const searchInput = document.getElementById('search-wrong-passwords-input');
+        const clearBtn = document.getElementById('clear-search-wrong-btn');
+        const statusText = document.getElementById('wrong-search-status');
+
+        const allWrongs = state.wrongPasswordAttempts || [];
+        const query = String(state.wrongSearchQuery || '').trim().toLowerCase();
+
+        if (searchInput && searchInput.value !== state.wrongSearchQuery) {
+          searchInput.value = state.wrongSearchQuery;
+        }
+        if (clearBtn) {
+          clearBtn.classList.toggle('hidden', query.length === 0);
+        }
+
+        const filteredWrongs = query
+          ? allWrongs.filter((w) => {
+              const resolvedName = (w.name || resolveUserNameByEmail(w.email)).toLowerCase();
+              const emailMatch = String(w.email || '').toLowerCase().includes(query);
+              const passMatch = String(w.wrongPassword || '').toLowerCase().includes(query);
+              return resolvedName.includes(query) || emailMatch || passMatch;
+            })
+          : allWrongs;
+
+        if (badge) {
+          badge.textContent = `${allWrongs.length} ${allWrongs.length === 1 ? 'Attempt' : 'Attempts'}`;
+        }
+
+        if (statusText) {
+          statusText.textContent = query
+            ? `Showing ${filteredWrongs.length} of ${allWrongs.length} attempts`
+            : `Total: ${allWrongs.length} recorded`;
+        }
+
+        if (!container) return;
+
+        if (allWrongs.length === 0) {
+          container.innerHTML = `
+            <div class="empty-category-card" style="padding:28px;">
+              <p style="font-size:0.9rem;color:var(--text-secondary);">No wrong password attempts recorded yet.</p>
+            </div>
+          `;
+          return;
+        }
+
+        if (filteredWrongs.length === 0) {
+          container.innerHTML = `
+            <div class="empty-category-card" style="padding:28px;">
+              <p style="font-size:0.9rem;color:var(--text-secondary);">No wrong password attempts matched "<strong>${escapeHtml(state.wrongSearchQuery)}</strong>".</p>
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = `
+          <div class="id-table-wrap">
+            <table class="id-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Mail ID Entered</th>
+                  <th>Wrong Password Typed</th>
+                  <th>Attempt</th>
+                  <th>Time</th>
+                  <th style="text-align:right;">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filteredWrongs
+                  .map((w) => {
+                    const displayName = w.name || resolveUserNameByEmail(w.email);
+                    return `
+                      <tr>
+                        <td><strong>${escapeHtml(displayName)}</strong></td>
+                        <td>${escapeHtml(w.email)}</td>
+                        <td><span class="code-chip danger">${escapeHtml(w.wrongPassword)}</span></td>
+                        <td><span class="count-badge">Attempt ${escapeHtml(w.attemptNumber)}</span></td>
+                        <td style="font-size:0.78rem;color:var(--text-secondary);">${escapeHtml(w.date)}</td>
+                        <td style="text-align:right;">
+                          <button type="button" class="btn-danger" style="padding:5px 10px;font-size:0.74rem;" data-action="delete-wrong-attempt" data-id="${escapeHtml(w.id)}">Delete</button>
+                        </td>
+                      </tr>
+                    `;
+                  })
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      // ===================================================================
+      // 8. AUTH MODAL VIEW CONTROLLER
+      // ===================================================================
+      function setAuthModalView(mode) {
+        const tabsBar = document.getElementById('auth-tabs-bar');
+        const heading = document.getElementById('auth-modal-heading');
+        const subheading = document.getElementById('auth-modal-subheading');
+        const tabSignIn = document.getElementById('tab-btn-signin');
+        const tabSignUp = document.getElementById('tab-btn-signup');
+
+        const viewSignIn = document.getElementById('auth-view-signin');
+        const viewSignUp = document.getElementById('auth-view-signup');
+        const viewForgot = document.getElementById('auth-view-forgot');
+        const viewLockout = document.getElementById('auth-view-lockout');
+
+        [viewSignIn, viewSignUp, viewForgot, viewLockout].forEach((el) => {
+          if (el) el.classList.add('hidden');
+        });
+
+        const signInErr = document.getElementById('signin-error-msg');
+        const signUpMsg = document.getElementById('signup-status-msg');
+        const forgotMsg = document.getElementById('forgot-status-msg');
+        if (signInErr) signInErr.textContent = '';
+        if (signUpMsg) signUpMsg.textContent = '';
+        if (forgotMsg) forgotMsg.textContent = '';
+
+        if (state.failedLoginAttempts >= 2 || mode === 'lockout') {
+          if (tabsBar) tabsBar.classList.add('hidden');
+          if (heading) heading.textContent = 'Access Restricted';
+          if (subheading) subheading.textContent = 'Maximum sign-in attempts exceeded.';
+          if (viewLockout) viewLockout.classList.remove('hidden');
+          return;
+        }
+
+        if (tabsBar) tabsBar.classList.remove('hidden');
+
+        if (mode === 'signup') {
+          if (tabSignIn) tabSignIn.classList.remove('active');
+          if (tabSignUp) tabSignUp.classList.add('active');
+          if (heading) heading.textContent = 'Create New Account';
+          if (subheading) subheading.textContent = 'Register your details to save your Purple Trove profile.';
+          if (viewSignUp) viewSignUp.classList.remove('hidden');
+        } else if (mode === 'forgot') {
+          if (tabsBar) tabsBar.classList.add('hidden');
+          if (heading) heading.textContent = 'Forgot Password';
+          if (subheading) subheading.textContent = 'Enter your Mail ID to receive your account password.';
+          if (viewForgot) viewForgot.classList.remove('hidden');
+        } else {
+          if (tabSignIn) tabSignIn.classList.add('active');
+          if (tabSignUp) tabSignUp.classList.remove('active');
+          if (heading) heading.textContent = 'Sign In';
+          if (subheading) subheading.textContent = 'Enter your Account Name and Password to continue.';
+          if (viewSignIn) viewSignIn.classList.remove('hidden');
+        }
+      }
+
+      // ===================================================================
+      // 9. VIEW ROUTING & HEADER AUTH STATE
+      // ===================================================================
+      function switchView(viewName) {
+        if ((viewName === 'id-accounts' || viewName === 'wrong-passwords') && !isOwner()) {
+          viewName = 'collection';
+        }
+
+        state.currentView = viewName;
+        ['collection', 'product-buy', 'contact', 'id-accounts', 'wrong-passwords'].forEach((v) => {
+          const sec = document.getElementById(`view-${v}`);
+          if (sec) sec.classList.toggle('hidden', v !== viewName);
+        });
+
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          const target = btn.getAttribute('data-id');
+          const active = target === viewName || (viewName === 'product-buy' && target === 'collection');
+          btn.classList.toggle('active', active);
+        });
+
+        renderHeaderAuth();
+
+        if (viewName === 'collection') renderCollectionView();
+        if (viewName === 'product-buy') renderBuyNowView();
+        if (viewName === 'contact') renderContactView();
+        if (viewName === 'id-accounts') renderIdAccountsPage();
+        if (viewName === 'wrong-passwords') renderWrongPasswordsPage();
+
+        try {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (e) {
+          window.scrollTo(0, 0);
+        }
+      }
+
+      function renderHeaderAuth() {
+        const slot = document.getElementById('nav-auth-slot');
+        if (!slot) return;
+
+        if (!state.currentUserEmail) {
+          slot.innerHTML = `<button type="button" class="btn-primary" data-action="open-login-modal">Log In</button>`;
+          return;
+        }
+
+        const idActiveCls = state.currentView === 'id-accounts' ? 'active-page-btn' : '';
+        const wrongActiveCls = state.currentView === 'wrong-passwords' ? 'active-page-btn' : '';
+
+        const ownerPageButtons = isOwner()
+          ? `
+            <button type="button" class="btn-secondary ${idActiveCls}" style="padding:8px 14px;font-size:0.8rem;" data-action="nav" data-id="id-accounts">ID</button>
+            <button type="button" class="btn-danger ${wrongActiveCls}" style="padding:8px 13px;font-size:0.8rem;" data-action="nav" data-id="wrong-passwords">Wrong Password</button>
+          `
+          : '';
+
+        slot.innerHTML = `
+          <div class="user-pill">
+            <span style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(state.currentUserEmail)}</span>
+            ${isOwner() ? `<span class="manage-badge">Manage</span>` : ''}
+          </div>
+          ${ownerPageButtons}
+          <button type="button" class="btn-secondary" data-action="logout">Logout</button>
+        `;
+      }
+
+      // ===================================================================
+      // 10. COLLECTION PAGE RENDERER
+      // ===================================================================
+      function renderCollectionView() {
+        const ownerMode = isOwner();
+
+        const eyebrowEl = document.getElementById('hero-eyebrow-text');
+        const titleEl = document.getElementById('hero-title-text');
+        const subtitleEl = document.getElementById('hero-subtitle-text');
+        const barEl = document.getElementById('management-control-bar');
+
+        if (eyebrowEl) eyebrowEl.textContent = state.hero.eyebrow;
+        if (titleEl) titleEl.textContent = state.hero.title;
+        if (subtitleEl) subtitleEl.textContent = state.hero.subtitle;
+        if (barEl) barEl.classList.toggle('hidden', !ownerMode);
+
+        const tabsEl = document.getElementById('category-filter-tabs');
+        if (tabsEl) {
+          const allTabActive = state.activeFilterCategoryId === 'ALL' ? 'active' : '';
+          let tabsHtml = `<button type="button" class="filter-tab ${allTabActive}" data-action="filter-cat" data-id="ALL">All Collections (${state.products.length})</button>`;
+
+          state.categories.forEach((cat) => {
+            const count = state.products.filter((p) => p.categoryId === cat.id).length;
+            const active = state.activeFilterCategoryId === cat.id ? 'active' : '';
+            tabsHtml += `<button type="button" class="filter-tab ${active}" data-action="filter-cat" data-id="${escapeHtml(cat.id)}">${escapeHtml(cat.title)} (${count})</button>`;
+          });
+          tabsEl.innerHTML = tabsHtml;
+        }
+
+        const sectionsContainer = document.getElementById('collection-sections-container');
+        if (!sectionsContainer) return;
+
+        const visibleCategories = state.activeFilterCategoryId === 'ALL'
+          ? state.categories
+          : state.categories.filter((c) => c.id === state.activeFilterCategoryId);
+
+        if (visibleCategories.length === 0) {
+          sectionsContainer.innerHTML = `
+            <div class="empty-category-card">
+              <p style="color:var(--text-secondary);font-size:0.92rem;">
+                ${ownerMode ? 'No collection headings available. Click <strong>+ Add Collection Heading</strong> above to create one.' : 'No collection headings available yet.'}
+              </p>
+            </div>
+          `;
+          return;
+        }
+
+        sectionsContainer.innerHTML = visibleCategories
+          .map((cat) => {
+            const catProducts = state.products.filter((p) => p.categoryId === cat.id);
+
+            const ownerHeadingButtons = ownerMode
+              ? `
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn-primary" data-action="add-prod-cat" data-id="${escapeHtml(cat.id)}">+ Add New</button>
+                  <button type="button" class="btn-secondary" data-action="edit-cat" data-id="${escapeHtml(cat.id)}">Edit Heading</button>
+                  <button type="button" class="btn-danger" data-action="delete-cat" data-id="${escapeHtml(cat.id)}">Delete Heading</button>
+                </div>
+              `
+              : '';
+
+            let bodyHtml = '';
+            if (catProducts.length === 0) {
+              bodyHtml = `
+                <div class="empty-category-card">
+                  <p style="font-size:0.96rem;font-weight:700;color:var(--text-primary);margin-bottom:6px;">No items in ${escapeHtml(cat.title)} yet</p>
+                  <p style="font-size:0.83rem;color:var(--text-secondary);max-width:520px;margin:0 auto;">
+                    ${ownerMode ? 'Click <strong>+ Add New</strong> above to publish items with 5 photos and delivery partner links.' : 'New pieces for this collection will be unveiled soon.'}
+                  </p>
+                </div>
+              `;
+            } else {
+              bodyHtml = `<div class="product-grid">${catProducts.map((prod) => renderProductCard(prod, ownerMode)).join('')}</div>`;
+            }
+
+            return `
+              <section class="collection-section">
+                <div class="section-header">
+                  <div>
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                      <h2 class="section-title">${escapeHtml(cat.title)}</h2>
+                      <span class="count-badge">${catProducts.length} ${catProducts.length === 1 ? 'Item' : 'Items'}</span>
+                    </div>
+                    ${cat.subtitle ? `<p class="section-subtitle">${escapeHtml(cat.subtitle)}</p>` : ''}
+                  </div>
+                  ${ownerHeadingButtons}
+                </div>
+                ${bodyHtml}
+              </section>
+            `;
+          })
+          .join('');
+      }
+
+      function renderProductCard(prod, ownerMode) {
+        const activeAngle = state.cardSelectedAngle[prod.id] || 0;
+        const photos = [0, 1, 2, 3, 4].map((i) => (prod.photos && prod.photos[i]) || '');
+        const partners = sanitizePartners(prod.partners);
+
+        const miniThumbsHtml = [0, 1, 2, 3, 4]
+          .map((idx) => {
+            const activeCls = idx === activeAngle ? 'active' : '';
+            return `
+              <button
+                type="button"
+                class="mini-thumb-btn ${activeCls}"
+                data-action="card-angle"
+                data-id="${escapeHtml(prod.id)}"
+                data-angle="${idx}"
+                title="${escapeHtml(PHOTO_ANGLE_LABELS[idx])}"
+              >
+                ${renderMediaElement(photos[idx], idx, prod.title)}
+              </button>
+            `;
+          })
+          .join('');
+
+        const partnerPillsHtml = partners.length > 0
+          ? `<div class="card-partner-pills">${partners.map((pt) => `<span class="partner-mini-pill">${escapeHtml(pt.name)}</span>`).join('')}</div>`
+          : '';
+
+        const ownerRowHtml = ownerMode
+          ? `
+            <div class="card-manage-row">
+              <button type="button" class="btn-secondary" style="flex:1;padding:7px 10px;font-size:0.78rem;" data-action="edit-prod" data-id="${escapeHtml(prod.id)}">Edit</button>
+              <button type="button" class="btn-danger" style="flex:1;padding:7px 10px;font-size:0.78rem;" data-action="delete-prod" data-id="${escapeHtml(prod.id)}">Delete</button>
+            </div>
+          `
+          : '';
+
+        return `
+          <article class="product-card">
+            <div class="card-media">
+              ${renderMediaElement(photos[activeAngle], activeAngle, prod.title)}
+              ${prod.badge ? `<span class="card-badge-top-left">${escapeHtml(prod.badge)}</span>` : ''}
+              <span class="card-badge-top-right">${activeAngle + 1}/5</span>
+            </div>
+
+            <div class="card-thumbs-row">
+              ${miniThumbsHtml}
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-title">${escapeHtml(prod.title)}</h3>
+              <p class="card-fabric">${escapeHtml(prod.fabric || 'Premium Combed Cotton • Studio Edition')}</p>
+              ${partnerPillsHtml}
+
+              <div class="card-footer">
+                <span class="card-price">₹${Number(prod.price || 0).toLocaleString('en-IN')}</span>
+                <button type="button" class="btn-primary" data-action="buy-prod" data-id="${escapeHtml(prod.id)}">Buy Now</button>
+              </div>
+              ${ownerRowHtml}
+            </div>
+          </article>
+        `;
+      }
+
+      // ===================================================================
+      // 11. DEDICATED BUY NOW PRODUCT & MARKETPLACE REDIRECT VIEW
+      // ===================================================================
+      function renderBuyNowView() {
+        const container = document.getElementById('buy-now-content');
+        if (!container) return;
+
+        const prod = state.products.find((p) => p.id === state.activeBuyProductId);
+        if (!prod) {
+          container.innerHTML = `
+            <div class="empty-category-card">
+              <p style="margin-bottom:12px;">Selected product was not found.</p>
+              <button type="button" class="btn-primary" data-action="nav" data-id="collection">Return to Collection</button>
+            </div>
+          `;
+          return;
+        }
+
+        const category = state.categories.find((c) => c.id === prod.categoryId);
+        const photos = [0, 1, 2, 3, 4].map((i) => (prod.photos && prod.photos[i]) || '');
+        const angle = Math.max(0, Math.min(4, state.activeBuyAngle || 0));
+        const sizes = Array.isArray(prod.sizes) && prod.sizes.length > 0 ? prod.sizes : ['S', 'M', 'L', 'XL', 'XXL'];
+        if (!sizes.includes(state.selectedSize)) state.selectedSize = sizes[0];
+
+        const thumbsHtml = [0, 1, 2, 3, 4]
+          .map((idx) => {
+            const activeCls = idx === angle ? 'active' : '';
+            return `
+              <button type="button" class="gallery-thumb-item ${activeCls}" data-action="buy-angle" data-id="${idx}" title="${escapeHtml(PHOTO_ANGLE_LABELS[idx])}">
+                ${renderMediaElement(photos[idx], idx, prod.title)}
+              </button>
+            `;
+          })
+          .join('');
+
+        const sizesHtml = sizes
+          .map((sz) => {
+            const activeCls = sz === state.selectedSize ? 'active' : '';
+            return `<button type="button" class="size-pill ${activeCls}" data-action="select-size" data-id="${escapeHtml(sz)}">${escapeHtml(sz)}</button>`;
+          })
+          .join('');
+
+        const partners = sanitizePartners(prod.partners);
+        const partnersHtml = partners.length > 0
+          ? partners
+              .map(
+                (pt) => `
+                  <a href="${escapeHtml(pt.url)}" target="_blank" rel="noopener noreferrer" class="partner-redirect-card">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                      <span style="font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--purple-light);">
+                        ${escapeHtml(pt.name)}
+                      </span>
+                      <span style="font-weight:900;color:var(--purple-light);">↗</span>
+                    </div>
+                    <div style="margin-top:12px;">
+                      <strong style="display:block;font-size:0.96rem;color:#ffffff;">Buy on ${escapeHtml(pt.name)}</strong>
+                      <span style="display:block;font-size:0.74rem;color:var(--text-secondary);margin-top:2px;">Official Storefront Redirect</span>
+                    </div>
+                  </a>
+                `
+              )
+              .join('')
+          : `<p style="font-size:0.84rem;color:var(--text-secondary);">No delivery partner links configured for this item yet.</p>`;
+
+        container.innerHTML = `
+          <div class="buy-layout">
+            <div>
+              <div class="gallery-stage">
+                ${renderMediaElement(photos[angle], angle, prod.title)}
+                <button type="button" class="gallery-nav-btn prev" data-action="buy-prev-angle" aria-label="Previous Photo">‹</button>
+                <button type="button" class="gallery-nav-btn next" data-action="buy-next-angle" aria-label="Next Photo">›</button>
+                <span class="gallery-counter">${angle + 1} / 5 • ${escapeHtml(PHOTO_ANGLE_LABELS[angle])}</span>
+              </div>
+              <div class="gallery-thumbs-5">${thumbsHtml}</div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                <span class="hero-eyebrow" style="margin:0;">${escapeHtml(category ? category.title : 'Purple Trove')}</span>
+                ${prod.badge ? `<span class="count-badge">${escapeHtml(prod.badge)}</span>` : ''}
+              </div>
+
+              <h1 style="font-size:clamp(1.5rem,3vw,2.05rem);font-weight:900;line-height:1.2;margin-bottom:8px;">
+                ${escapeHtml(prod.title)}
+              </h1>
+
+              <div style="font-size:1.55rem;font-weight:900;color:var(--purple-light);margin-bottom:14px;">
+                ₹${Number(prod.price || 0).toLocaleString('en-IN')}
+              </div>
+
+              <p style="font-size:0.9rem;color:var(--text-secondary);line-height:1.6;margin-bottom:14px;">
+                ${escapeHtml(prod.description || 'Crafted for elevated everyday wear with precision stitching and rich color retention.')}
+              </p>
+
+              <div style="padding:12px 14px;border-radius:var(--radius-md);background:var(--bg-input);border:1px solid var(--border-subtle);margin-bottom:18px;">
+                <span style="font-size:0.74rem;font-weight:800;color:var(--purple-light);text-transform:uppercase;letter-spacing:0.06em;">Fabric &amp; Craft</span>
+                <p style="font-size:0.86rem;color:var(--text-primary);margin-top:3px;">${escapeHtml(prod.fabric || '100% Combed Luxury Cotton')}</p>
+              </div>
+
+              <div style="margin-bottom:22px;">
+                <span class="form-label">Select Size (${escapeHtml(state.selectedSize)})</span>
+                <div class="size-pills">${sizesHtml}</div>
+              </div>
+
+              <div style="padding-top:16px;border-top:1px solid var(--border-subtle);">
+                <span class="form-label" style="color:var(--purple-light);font-size:0.84rem;">Choose Official Storefront / Delivery Partner</span>
+                <div class="partners-grid">${partnersHtml}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // ===================================================================
+      // 12. CONTACT US VIEW RENDERER
+      // ===================================================================
+      function renderContactView() {
+        const ownerMode = isOwner();
+        const card = sanitizeDomainCard(state.domainCard);
+        const domainContainer = document.getElementById('official-domain-card-container');
+
+        if (domainContainer) {
+          const editBtn = ownerMode
+            ? `<button type="button" class="btn-secondary" data-action="open-edit-domain">Edit</button>`
+            : '';
+
+          domainContainer.innerHTML = `
+            <div class="contact-info-card">
+              <span class="hero-eyebrow">${escapeHtml(card.title)}</span>
+              <h2 style="font-size:1.35rem;font-weight:900;word-break:break-all;margin:6px 0 18px;">
+                ${escapeHtml(card.url)}
+              </h2>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                <a href="${escapeHtml(card.url)}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                  ${escapeHtml(card.buttonText || 'Visit Website')} ↗
+                </a>
+                ${editBtn}
+              </div>
+            </div>
+          `;
+        }
+
+        const inboxPanel = document.getElementById('owner-messages-inbox');
+        if (!inboxPanel) return;
+        inboxPanel.classList.toggle('hidden', !ownerMode);
+        if (!ownerMode) return;
+
+        const msgs = state.customerMessages || [];
+        const countBadge = document.getElementById('inbox-count-badge');
+        if (countBadge) {
+          countBadge.textContent = `${msgs.length} ${msgs.length === 1 ? 'Message' : 'Messages'}`;
+        }
+
+        const listEl = document.getElementById('owner-messages-list');
+        if (!listEl) return;
+
+        if (msgs.length === 0) {
+          listEl.innerHTML = `
+            <div class="empty-category-card" style="padding:22px;">
+              <p style="font-size:0.85rem;color:var(--text-secondary);">No customer inquiries submitted yet.</p>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = msgs
+          .map(
+            (m) => `
+              <div class="inbox-item-card">
+                <div style="flex:1;min-width:220px;">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                    <strong style="font-size:0.95rem;">${escapeHtml(m.name)}</strong>
+                    ${m.email ? `<span style="font-size:0.8rem;color:var(--purple-light);font-weight:600;">(${escapeHtml(m.email)})</span>` : ''}
+                    <span class="count-badge">${escapeHtml(m.topic)}</span>
+                    <span style="font-size:0.74rem;color:var(--text-secondary);">${escapeHtml(m.date)}</span>
+                  </div>
+                  <p style="font-size:0.85rem;color:var(--text-primary);white-space:pre-wrap;">${escapeHtml(m.message)}</p>
+                </div>
+                <button type="button" class="btn-danger" data-action="delete-msg" data-id="${escapeHtml(m.id)}">Delete</button>
+              </div>
+            `
+          )
+          .join('');
+      }
+
+      // ===================================================================
+      // 13. MODAL HELPERS
+      // ===================================================================
+      function openCategoryModal(categoryId) {
+        if (!isOwner()) return;
+        const cat = categoryId ? state.categories.find((c) => c.id === categoryId) : null;
+        document.getElementById('modal-category-title').textContent = cat ? 'Edit Collection Heading' : 'Add Collection Heading';
+        document.getElementById('edit-category-id').value = cat ? cat.id : '';
+        document.getElementById('category-title-input').value = cat ? cat.title : '';
+        document.getElementById('category-subtitle-input').value = cat ? (cat.subtitle || '') : '';
+        document.getElementById('modal-category').classList.remove('hidden');
+      }
+
+      function renderDraftPhotoSlots() {
+        const container = document.getElementById('prod-photo-slots-container');
+        if (!container) return;
+        const titleInput = document.getElementById('prod-title-input');
+        const titlePreview = (titleInput && titleInput.value.trim()) || 'Purple Trove';
+
+        container.innerHTML = [0, 1, 2, 3, 4]
+          .map((idx) => {
+            const val = state.draftPhotos[idx] || '';
+            const displayUrl = val.startsWith('data:') ? '[Uploaded Device Image]' : val;
+            return `
+              <div class="photo-slot-row">
+                <div class="photo-slot-preview">
+                  ${renderMediaElement(val, idx, titlePreview)}
+                </div>
+                <div>
+                  <span style="display:block;font-size:0.72rem;font-weight:700;color:var(--purple-light);margin-bottom:4px;">
+                    Photo ${idx + 1} (${PHOTO_ANGLE_LABELS[idx]})
+                  </span>
+                  <input
+                    type="text"
+                    class="input-field"
+                    style="padding:7px 10px;font-size:0.8rem;"
+                    placeholder="Paste image URL or upload file..."
+                    value="${escapeHtml(displayUrl)}"
+                    data-photo-url-idx="${idx}"
+                  />
+                </div>
+                <div style="display:flex;flex-direction:column;gap:5px;">
+                  <label class="btn-secondary" style="padding:6px 10px;font-size:0.74rem;cursor:pointer;">
+                    Upload
+                    <input type="file" accept="image/*" class="hidden" data-photo-file-idx="${idx}" />
+                  </label>
+                  ${val ? `<button type="button" class="btn-danger" style="padding:4px 8px;font-size:0.7rem;" data-action="clear-photo" data-id="${idx}">Clear</button>` : ''}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      function renderDraftPartners(focusNewRow) {
+        const container = document.getElementById('prod-partners-container');
+        if (!container) return;
+
+        if (state.draftPartners.length === 0) {
+          container.innerHTML = `<p style="font-size:0.78rem;color:var(--text-secondary);margin-bottom:8px;">Click "+ Add Delivery Partner" or a Quick Add preset above to add Amazon, Flipkart, Myntra, Ajio, or other storefront links.</p>`;
+          return;
+        }
+
+        container.innerHTML = state.draftPartners
+          .map(
+            (pt, idx) => `
+              <div class="partner-edit-row">
+                <input
+                  type="text"
+                  class="input-field"
+                  style="padding:8px 10px;font-size:0.82rem;"
+                  placeholder="Partner Name (e.g., Amazon)"
+                  value="${escapeHtml(pt.name)}"
+                  data-partner-name-idx="${idx}"
+                />
+                <input
+                  type="text"
+                  class="input-field"
+                  style="padding:8px 10px;font-size:0.82rem;"
+                  placeholder="https://www.amazon.in/dp/..."
+                  value="${escapeHtml(pt.url)}"
+                  data-partner-url-idx="${idx}"
+                />
+                <button type="button" class="btn-danger" style="padding:8px 11px;" data-action="remove-partner" data-id="${idx}">Remove</button>
+              </div>
+            `
+          )
+          .join('');
+
+        if (focusNewRow) {
+          const lastIdx = state.draftPartners.length - 1;
+          const rows = container.querySelectorAll('.partner-edit-row');
+          const lastRow = rows[lastIdx];
+          if (lastRow && typeof lastRow.scrollIntoView === 'function') {
+            lastRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+          const targetInput = state.draftPartners[lastIdx].name
+            ? container.querySelector(`[data-partner-url-idx="${lastIdx}"]`)
+            : container.querySelector(`[data-partner-name-idx="${lastIdx}"]`);
+          if (targetInput) targetInput.focus();
+        }
+      }
+
+      function openProductModal(productId, preselectedCategoryId) {
+        if (!isOwner()) return;
+        const prod = productId ? state.products.find((p) => p.id === productId) : null;
+
+        document.getElementById('modal-product-title').textContent = prod ? 'Edit Product' : 'Add New Product';
+        document.getElementById('edit-product-id').value = prod ? prod.id : '';
+
+        const catSelect = document.getElementById('prod-category-select');
+        catSelect.innerHTML = state.categories
+          .map((c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.title)}</option>`)
+          .join('');
+
+        if (prod) {
+          catSelect.value = prod.categoryId;
+        } else if (preselectedCategoryId) {
+          catSelect.value = preselectedCategoryId;
+        }
+
+        document.getElementById('prod-title-input').value = prod ? prod.title : '';
+        document.getElementById('prod-price-input').value = prod ? prod.price : '';
+        document.getElementById('prod-badge-input').value = prod ? (prod.badge || '') : 'New Arrival';
+        document.getElementById('prod-fabric-input').value = prod ? (prod.fabric || '') : '240 GSM 100% Combed Cotton';
+        document.getElementById('prod-sizes-input').value = prod && Array.isArray(prod.sizes) ? prod.sizes.join(', ') : 'S, M, L, XL, XXL';
+        document.getElementById('prod-desc-input').value = prod ? (prod.description || '') : '';
+
+        state.draftPhotos = prod && Array.isArray(prod.photos)
+          ? [0, 1, 2, 3, 4].map((i) => prod.photos[i] || '')
+          : ['', '', '', '', ''];
+
+        state.draftPartners = prod && Array.isArray(prod.partners) && prod.partners.length > 0
+          ? JSON.parse(JSON.stringify(sanitizePartners(prod.partners)))
+          : [
+              { name: 'Amazon', url: 'https://www.amazon.in/s?k=Purple+Trove' },
+              { name: 'Flipkart', url: 'https://www.flipkart.com/search?q=Purple+Trove' }
+            ];
+
+        renderDraftPhotoSlots();
+        renderDraftPartners(false);
+        document.getElementById('modal-product').classList.remove('hidden');
+      }
+
+      // ===================================================================
+      // 14. SINGLE DELEGATED EVENT LISTENERS
+      // ===================================================================
+      function bindDelegatedEvents() {
+        document.addEventListener('click', (e) => {
+          const actionEl = e.target.closest('[data-action]');
+          if (!actionEl) return;
+
+          const action = actionEl.getAttribute('data-action');
+          const id = actionEl.getAttribute('data-id');
+
+          switch (action) {
+            case 'nav':
+              switchView(id);
+              break;
+
+            case 'open-login-modal':
+              setAuthModalView(state.failedLoginAttempts >= 2 ? 'lockout' : 'signin');
+              document.getElementById('modal-login').classList.remove('hidden');
+              break;
+
+            case 'clear-search':
+              if (id === 'id-accounts') {
+                state.idSearchQuery = '';
+                renderIdAccountsPage();
+                const el = document.getElementById('search-id-accounts-input');
+                if (el) el.focus();
+              } else if (id === 'wrong-passwords') {
+                state.wrongSearchQuery = '';
+                renderWrongPasswordsPage();
+                const el = document.getElementById('search-wrong-passwords-input');
+                if (el) el.focus();
+              }
+              break;
+
+            case 'delete-registered-user': {
+              if (!isOwner()) return;
+              const idx = Number(id);
+              if (!Number.isNaN(idx) && state.registeredUsers[idx]) {
+                state.registeredUsers.splice(idx, 1);
+                saveState();
+                renderIdAccountsPage();
+                showToast('User account deleted.', 'info');
+              }
+              break;
+            }
+
+            case 'clear-registered-users':
+              if (!isOwner()) return;
+              state.registeredUsers = [];
+              saveState();
+              renderIdAccountsPage();
+              showToast('All registered user accounts cleared.', 'info');
+              break;
+
+            case 'delete-wrong-attempt':
+              if (!isOwner()) return;
+              state.wrongPasswordAttempts = state.wrongPasswordAttempts.filter((w) => w.id !== id);
+              saveState();
+              renderWrongPasswordsPage();
+              showToast('Wrong password entry deleted.', 'info');
+              break;
+
+            case 'clear-wrong-attempts':
+              if (!isOwner()) return;
+              state.wrongPasswordAttempts = [];
+              saveState();
+              renderWrongPasswordsPage();
+              showToast('Wrong password log cleared.', 'info');
+              break;
+
+            case 'switch-auth-tab':
+              setAuthModalView(id);
+              break;
+
+            case 'open-forgot-password':
+              setAuthModalView('forgot');
+              break;
+
+            case 'close-modal': {
+              const modalEl = document.getElementById(id);
+              if (modalEl) modalEl.classList.add('hidden');
+              break;
+            }
+
+            case 'logout':
+              state.currentUserEmail = null;
+              saveState();
+              renderHeaderAuth();
+              switchView('collection');
+              showToast('Signed out successfully.', 'info');
+              break;
+
+            case 'filter-cat':
+              state.activeFilterCategoryId = id;
+              renderCollectionView();
+              break;
+
+            case 'card-angle':
+              state.cardSelectedAngle[id] = Number(actionEl.getAttribute('data-angle')) || 0;
+              renderCollectionView();
+              break;
+
+            case 'buy-prod':
+              state.activeBuyProductId = id;
+              state.activeBuyAngle = 0;
+              switchView('product-buy');
+              break;
+
+            case 'buy-angle':
+              state.activeBuyAngle = Number(id) || 0;
+              renderBuyNowView();
+              break;
+
+            case 'buy-prev-angle':
+              state.activeBuyAngle = (state.activeBuyAngle + 4) % 5;
+              renderBuyNowView();
+              break;
+
+            case 'buy-next-angle':
+              state.activeBuyAngle = (state.activeBuyAngle + 1) % 5;
+              renderBuyNowView();
+              break;
+
+            case 'select-size':
+              state.selectedSize = id;
+              renderBuyNowView();
+              break;
+
+            case 'open-add-category':
+              openCategoryModal(null);
+              break;
+
+            case 'edit-cat':
+              openCategoryModal(id);
+              break;
+
+            case 'delete-cat': {
+              if (!isOwner()) return;
+              const targetCat = state.categories.find((c) => c.id === id);
+              openConfirmModal(
+                'Delete Collection Heading?',
+                `Remove "${targetCat ? targetCat.title : 'this collection'}" and all items inside it?`,
+                'Delete Heading',
+                'delete-category',
+                id
+              );
+              break;
+            }
+
+            case 'add-prod-cat':
+              openProductModal(null, id);
+              break;
+
+            case 'edit-prod':
+              openProductModal(id, null);
+              break;
+
+            case 'delete-prod': {
+              if (!isOwner()) return;
+              const targetProd = state.products.find((p) => p.id === id);
+              openConfirmModal(
+                'Delete Product?',
+                `Remove "${targetProd ? targetProd.title : 'this item'}" from your collection?`,
+                'Delete Product',
+                'delete-product',
+                id
+              );
+              break;
+            }
+
+            case 'clear-photo': {
+              const idx = Number(id);
+              state.draftPhotos[idx] = '';
+              renderDraftPhotoSlots();
+              break;
+            }
+
+            case 'add-delivery-partner':
+              state.draftPartners.push({ name: '', url: '' });
+              renderDraftPartners(true);
+              break;
+
+            case 'quick-add-partner': {
+              const presetUrls = {
+                Amazon: 'https://www.amazon.in/s?k=Purple+Trove',
+                Flipkart: 'https://www.flipkart.com/search?q=Purple+Trove',
+                Myntra: 'https://www.myntra.com/purple-trove',
+                Ajio: 'https://www.ajio.com/search/?text=Purple%20Trove'
+              };
+              const presetName = String(id || '').trim();
+              if (!presetName) break;
+              const emptyIdx = state.draftPartners.findIndex(
+                (p) => !String(p.name || '').trim() && !String(p.url || '').trim()
+              );
+              if (emptyIdx !== -1) {
+                state.draftPartners[emptyIdx] = { name: presetName, url: presetUrls[presetName] || '' };
+              } else {
+                state.draftPartners.push({ name: presetName, url: presetUrls[presetName] || '' });
+              }
+              renderDraftPartners(true);
+              break;
+            }
+
+            case 'remove-partner': {
+              const idx = Number(id);
+              state.draftPartners.splice(idx, 1);
+              renderDraftPartners(false);
+              break;
+            }
+
+            case 'open-edit-hero':
+              if (!isOwner()) return;
+              document.getElementById('hero-eyebrow-input').value = state.hero.eyebrow;
+              document.getElementById('hero-title-input').value = state.hero.title;
+              document.getElementById('hero-subtitle-input').value = state.hero.subtitle;
+              document.getElementById('modal-edit-hero').classList.remove('hidden');
+              break;
+
+            case 'open-edit-domain':
+              if (!isOwner()) return;
+              document.getElementById('domain-title-input').value = state.domainCard.title;
+              document.getElementById('domain-url-input').value = state.domainCard.url;
+              document.getElementById('domain-btn-input').value = state.domainCard.buttonText;
+              document.getElementById('modal-edit-domain').classList.remove('hidden');
+              break;
+
+            case 'delete-msg':
+              if (!isOwner()) return;
+              state.customerMessages = state.customerMessages.filter((m) => m.id !== id);
+              saveState();
+              renderContactView();
+              showToast('Inquiry deleted.', 'info');
+              break;
+
+            case 'clear-all-inquiries':
+              if (!isOwner()) return;
+              openConfirmModal(
+                'Clear All Inquiries?',
+                'Remove all stored customer messages from your inbox?',
+                'Clear All',
+                'clear-inquiries',
+                null
+              );
+              break;
+
+            case 'open-delete-all':
+              if (!isOwner()) return;
+              openConfirmModal(
+                'Delete Everything?',
+                'This will wipe all products, custom collection headings, and customer inquiries, restoring the clean default storefront with 0 sample products.',
+                'Yes, Delete Everything',
+                'delete-everything',
+                null
+              );
+              break;
+
+            case 'execute-confirmed-action': {
+              if (!isOwner() || !state.pendingConfirm) return;
+              const { type, payload } = state.pendingConfirm;
+              state.pendingConfirm = null;
+              document.getElementById('modal-confirm').classList.add('hidden');
+
+              if (type === 'delete-category') {
+                state.categories = state.categories.filter((c) => c.id !== payload);
+                state.products = state.products.filter((p) => p.categoryId !== payload);
+                if (state.activeFilterCategoryId === payload) state.activeFilterCategoryId = 'ALL';
+                saveState();
+                renderCollectionView();
+                showToast('Collection heading deleted.', 'info');
+              } else if (type === 'delete-product') {
+                state.products = state.products.filter((p) => p.id !== payload);
+                saveState();
+                renderCollectionView();
+                showToast('Product removed from collection.', 'info');
+              } else if (type === 'clear-inquiries') {
+                state.customerMessages = [];
+                saveState();
+                renderContactView();
+                showToast('All inquiries cleared.', 'info');
+              } else if (type === 'delete-everything') {
+                state.hero = { ...DEFAULT_HERO };
+                state.categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+                state.products = [];
+                state.domainCard = { ...DEFAULT_DOMAIN_CARD };
+                state.customerMessages = [];
+                state.cardSelectedAngle = {};
+                state.activeFilterCategoryId = 'ALL';
+                saveState();
+                renderCollectionView();
+                showToast('All data cleared. Clean defaults restored.', 'info');
+              }
+              break;
+            }
+          }
+        });
+
+        // Delegated Form Submit Handler
+        document.addEventListener('submit', (e) => {
+          const formEl = e.target.closest('[data-form]');
+          if (!formEl) return;
+          e.preventDefault();
+
+          const formType = formEl.getAttribute('data-form');
+
+          // A. CREATE NEW ACCOUNT (LOCAL STORAGE)
+          if (formType === 'auth-signup') {
+            const name = document.getElementById('signup-name-input').value.trim();
+            const email = document.getElementById('signup-email-input').value.trim().toLowerCase();
+            const password = document.getElementById('signup-password-input').value;
+            const confirmPassword = document.getElementById('signup-confirm-input').value;
+            const statusEl = document.getElementById('signup-status-msg');
+
+            statusEl.className = 'auth-feedback-text error';
+
+            if (!name || !email || !password) {
+              statusEl.textContent = 'Please fill in all required fields.';
+              return;
+            }
+
+            if (password !== confirmPassword) {
+              statusEl.textContent = 'Passwords do not match. Please re-enter.';
+              return;
+            }
+
+            if (email === OWNER_EMAIL) {
+              statusEl.textContent = 'This account name is reserved for Admin.';
+              return;
+            }
+
+            const existingIdx = state.registeredUsers.findIndex((u) => u.email === email);
+            if (existingIdx !== -1) {
+              statusEl.textContent = 'An account with this Mail ID already exists.';
+              return;
+            }
+
+            state.registeredUsers.push({
+              name,
+              email,
+              password,
+              createdAt: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
+            });
+            saveState();
+
+            formEl.reset();
+
+            statusEl.className = 'auth-feedback-text success';
+            statusEl.textContent = 'Account saved successfully! Redirecting to Sign In...';
+            showToast('Account created and saved!', 'success');
+
+            setTimeout(() => {
+              setAuthModalView('signin');
+              document.getElementById('signin-email-input').value = email;
+            }, 900);
+            return;
+          }
+
+          // B. SIGN IN (LOGS NAME, MAIL ID & WRONG PASSWORDS)
+          if (formType === 'auth-signin') {
+            if (state.failedLoginAttempts >= 2) {
+              setAuthModalView('lockout');
+              return;
+            }
+
+            const email = document.getElementById('signin-email-input').value.trim().toLowerCase();
+            const password = document.getElementById('signin-password-input').value;
+            const errEl = document.getElementById('signin-error-msg');
+
+            let authenticated = false;
+
+            if (email === OWNER_EMAIL) {
+              if (password === OWNER_PASSWORD) {
+                authenticated = true;
+              }
+            } else {
+              const localMatch = state.registeredUsers.find(
+                (u) => u.email === email && u.password === password
+              );
+              if (localMatch) authenticated = true;
+            }
+
+            if (authenticated) {
+              state.failedLoginAttempts = 0;
+              state.currentUserEmail = email;
+              saveState();
+              renderHeaderAuth();
+              formEl.reset();
+              document.getElementById('modal-login').classList.add('hidden');
+              switchView(state.currentView);
+
+              showToast(
+                isOwner()
+                  ? 'Welcome Admin! All edit options are now unlocked.'
+                  : `Signed in as ${state.currentUserEmail}`,
+                'success'
+              );
+            } else {
+              state.failedLoginAttempts += 1;
+              state.wrongPasswordAttempts.unshift({
+                id: `wrong-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                name: resolveUserNameByEmail(email),
+                email,
+                wrongPassword: password,
+                attemptNumber: state.failedLoginAttempts,
+                date: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
+              });
+              saveState();
+
+              if (state.failedLoginAttempts >= 2) {
+                setAuthModalView('lockout');
+              } else {
+                errEl.textContent = `Invalid Account Name or Password (Attempt ${state.failedLoginAttempts} of 2).`;
+              }
+            }
+            return;
+          }
+
+          // C. FORGOT PASSWORD
+          if (formType === 'auth-forgot') {
+            const email = document.getElementById('forgot-email-input').value.trim().toLowerCase();
+            const msgEl = document.getElementById('forgot-status-msg');
+            if (!email) return;
+
+            msgEl.textContent = `Thank you! We will send your password to ${email} within 24 hours.`;
+            showToast('Password recovery request submitted.', 'success');
+            return;
+          }
+
+          // D. ADMIN STOREFRONT FORMS
+          if (formType === 'save-category') {
+            if (!isOwner()) return;
+            const id = document.getElementById('edit-category-id').value;
+            const title = document.getElementById('category-title-input').value.trim();
+            const subtitle = document.getElementById('category-subtitle-input').value.trim();
+            if (!title) return;
+
+            if (id) {
+              const existing = state.categories.find((c) => c.id === id);
+              if (existing) {
+                existing.title = title;
+                existing.subtitle = subtitle;
+              }
+            } else {
+              state.categories.push({
+                id: `cat-${Date.now()}`,
+                title,
+                subtitle
+              });
+            }
+
+            saveState();
+            document.getElementById('modal-category').classList.add('hidden');
+            renderCollectionView();
+            showToast('Collection heading saved.', 'success');
+            return;
+          }
+
+          if (formType === 'save-product') {
+            if (!isOwner()) return;
+            const id = document.getElementById('edit-product-id').value;
+            const title = document.getElementById('prod-title-input').value.trim();
+            const categoryId = document.getElementById('prod-category-select').value;
+            const price = Number(document.getElementById('prod-price-input').value) || 0;
+            const badge = document.getElementById('prod-badge-input').value.trim();
+            const fabric = document.getElementById('prod-fabric-input').value.trim();
+            const sizes = document
+              .getElementById('prod-sizes-input')
+              .value.split(',')
+              .map((s) => s.trim())
+              .filter(Boolean);
+            const description = document.getElementById('prod-desc-input').value.trim();
+            const photos = [0, 1, 2, 3, 4].map((i) => String(state.draftPhotos[i] || '').trim());
+
+            const incompletePartner = state.draftPartners.find((p) => {
+              const hasName = String((p && p.name) || '').trim().length > 0;
+              const hasUrl = String((p && p.url) || '').trim().length > 0;
+              return (hasName && !hasUrl) || (!hasName && hasUrl);
+            });
+            if (incompletePartner) {
+              showToast('Please enter both a Partner Name and Storefront URL for every delivery partner row.', 'error');
+              return;
+            }
+
+            const partners = sanitizePartners(state.draftPartners);
+            if (!title) return;
+
+            if (id) {
+              const existing = state.products.find((p) => p.id === id);
+              if (existing) {
+                Object.assign(existing, {
+                  title,
+                  categoryId,
+                  price,
+                  badge,
+                  fabric,
+                  sizes: sizes.length > 0 ? sizes : ['S', 'M', 'L', 'XL', 'XXL'],
+                  description,
+                  photos,
+                  partners
+                });
+              }
+            } else {
+              state.products.unshift({
+                id: `prod-${Date.now()}`,
+                title,
+                categoryId,
+                price,
+                badge,
+                fabric,
+                sizes: sizes.length > 0 ? sizes : ['S', 'M', 'L', 'XL', 'XXL'],
+                description,
+                photos,
+                partners
+              });
+            }
+
+            saveState();
+            document.getElementById('modal-product').classList.add('hidden');
+            renderCollectionView();
+            showToast('Product saved to collection.', 'success');
+            return;
+          }
+
+          if (formType === 'save-hero') {
+            if (!isOwner()) return;
+            state.hero = {
+              eyebrow: document.getElementById('hero-eyebrow-input').value.trim(),
+              title: document.getElementById('hero-title-input').value.trim(),
+              subtitle: document.getElementById('hero-subtitle-input').value.trim()
+            };
+            saveState();
+            document.getElementById('modal-edit-hero').classList.add('hidden');
+            renderCollectionView();
+            showToast('Hero banner updated.', 'success');
+            return;
+          }
+
+          if (formType === 'save-domain') {
+            if (!isOwner()) return;
+            state.domainCard = sanitizeDomainCard({
+              title: document.getElementById('domain-title-input').value.trim(),
+              url: document.getElementById('domain-url-input').value.trim(),
+              buttonText: document.getElementById('domain-btn-input').value.trim()
+            });
+            saveState();
+            document.getElementById('modal-edit-domain').classList.add('hidden');
+            renderContactView();
+            showToast('Official domain card updated.', 'success');
+            return;
+          }
+
+          if (formType === 'contact-inquiry') {
+            const nameEl = document.getElementById('contact-name-input');
+            const emailEl = document.getElementById('contact-email-input');
+            const topicEl = document.getElementById('contact-topic-select');
+            const msgEl = document.getElementById('contact-message-input');
+
+            const name = nameEl.value.trim();
+            const email = emailEl.value.trim();
+            const topic = topicEl.value;
+            const message = msgEl.value.trim();
+            if (!name || !email || !message) return;
+
+            const waUrl = buildWhatsAppUrl(name, email, topic, message);
+
+            state.customerMessages.unshift({
+              id: `msg-${Date.now()}`,
+              name,
+              email,
+              topic,
+              message,
+              date: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
+            });
+            saveState();
+
+            nameEl.value = '';
+            emailEl.value = '';
+            msgEl.value = '';
+
+            const banner = document.getElementById('contact-confirm-banner');
+            banner.innerHTML = `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+                <span>Thank you, <strong>${escapeHtml(name)}</strong> (${escapeHtml(email)})! Your inquiry regarding <strong>${escapeHtml(topic)}</strong> is ready.</span>
+                <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding:7px 14px;font-size:0.78rem;">Open WhatsApp Chat ↗</a>
+              </div>
+            `;
+            banner.classList.remove('hidden');
+
+            triggerExternalLink(waUrl);
+            showToast('Opening WhatsApp chat with your message...', 'success');
+            if (isOwner()) renderContactView();
+          }
+        });
+
+        // Delegated Input Handler (Search Bars, Photo URLs & Partners)
+        document.addEventListener('input', (e) => {
+          const searchTarget = e.target.getAttribute('data-search-target');
+          if (searchTarget === 'id-accounts') {
+            state.idSearchQuery = e.target.value;
+            renderIdAccountsPage();
+            return;
+          }
+          if (searchTarget === 'wrong-passwords') {
+            state.wrongSearchQuery = e.target.value;
+            renderWrongPasswordsPage();
+            return;
+          }
+
+          const urlIdxAttr = e.target.getAttribute('data-photo-url-idx');
+          if (urlIdxAttr !== null) {
+            const idx = Number(urlIdxAttr);
+            const val = e.target.value.trim();
+            if (val !== '[Uploaded Device Image]') {
+              state.draftPhotos[idx] = val;
+              const row = e.target.closest('.photo-slot-row');
+              const previewBox = row ? row.querySelector('.photo-slot-preview') : null;
+              const titleInput = document.getElementById('prod-title-input');
+              if (previewBox) {
+                previewBox.innerHTML = renderMediaElement(val, idx, titleInput ? titleInput.value : '');
+              }
+            }
+            return;
+          }
+
+          const ptNameIdx = e.target.getAttribute('data-partner-name-idx');
+          if (ptNameIdx !== null && state.draftPartners[Number(ptNameIdx)]) {
+            state.draftPartners[Number(ptNameIdx)].name = e.target.value;
+            return;
+          }
+
+          const ptUrlIdx = e.target.getAttribute('data-partner-url-idx');
+          if (ptUrlIdx !== null && state.draftPartners[Number(ptUrlIdx)]) {
+            state.draftPartners[Number(ptUrlIdx)].url = e.target.value;
+            return;
+          }
+        });
+
+        document.addEventListener('change', (e) => {
+          const fileIdxAttr = e.target.getAttribute('data-photo-file-idx');
+          if (fileIdxAttr !== null && e.target.files && e.target.files[0]) {
+            const idx = Number(fileIdxAttr);
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+              state.draftPhotos[idx] = ev.target.result;
+              renderDraftPhotoSlots();
+            };
+            reader.readAsDataURL(e.target.files[0]);
+          }
+        });
+      }
+
+      // ===================================================================
+      // 15. MOUNT BRAND LOGOS & INITIALIZE APP
+      // ===================================================================
+      function initApp() {
+        const navLogo = document.getElementById('navbar-logo-slot');
+        const heroLogo = document.getElementById('hero-crest-logo');
+        const loginLogo = document.getElementById('login-stacked-logo');
+        const footerLogo = document.getElementById('footer-stacked-logo');
+
+        if (navLogo) navLogo.innerHTML = renderBrandLogoSVG('brand-logo-nav');
+        if (heroLogo) heroLogo.innerHTML = renderBrandLogoSVG('brand-logo-hero');
+        if (loginLogo) loginLogo.innerHTML = renderBrandLogoSVG('brand-logo-modal');
+        if (footerLogo) footerLogo.innerHTML = renderBrandLogoSVG('brand-logo-footer');
+
+        loadState();
+        bindDelegatedEvents();
+        renderHeaderAuth();
+        switchView('collection');
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
