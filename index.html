@@ -159,6 +159,16 @@
       text-transform: uppercase;
     }
 
+    .sync-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #6ee7b7;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
     .btn-primary {
       display: inline-flex;
       align-items: center;
@@ -886,6 +896,7 @@
       <nav class="nav-actions" aria-label="Primary Navigation">
         <button type="button" class="nav-btn active" data-action="nav" data-id="collection">Collection</button>
         <button type="button" class="nav-btn" data-action="nav" data-id="contact">Contact Us</button>
+        <span id="cloud-sync-badge" class="sync-badge">● Connecting Cloud...</span>
         <div id="nav-auth-slot" style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;"></div>
       </nav>
     </div>
@@ -916,7 +927,7 @@
             <span class="manage-badge">Manage</span>
           </div>
           <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px;">
-            Manage collection headings, hero copy, and catalog products.
+            Manage collection headings, hero copy, and catalog products (Synced globally via Firebase).
           </p>
         </div>
         <div class="management-bar-actions">
@@ -1001,7 +1012,7 @@
               <span class="manage-badge">Inbox</span>
             </div>
             <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:2px;">
-              Customer messages received via Contact Us.
+              Customer messages received via Contact Us (Synced across all devices).
             </p>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -1040,7 +1051,6 @@
           </div>
         </div>
 
-        <!-- Live Search Bar for Registered Accounts -->
         <div class="search-toolbar">
           <div class="search-input-wrap">
             <span class="search-icon">🔍</span>
@@ -1087,7 +1097,6 @@
           </div>
         </div>
 
-        <!-- Live Search Bar for Wrong Passwords -->
         <div class="search-toolbar">
           <div class="search-input-wrap">
             <span class="search-icon">🔍</span>
@@ -1398,12 +1407,49 @@
     </div>
   </div>
 
-  <script>
+  <!-- FIREBASE FIRESTORE CLOUD SYNC MODULE -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    // =====================================================================
+    // FIREBASE CONFIGURATION (Replace apiKey, messagingSenderId, appId)
+    // =====================================================================
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "purple-trove-1f935.firebaseapp.com",
+      projectId: "purple-trove-1f935",
+      storageBucket: "purple-trove-1f935.firebasestorage.app",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
     (function () {
       'use strict';
 
+      let db = null;
+      let storeDocRef = null;
+
+      function updateSyncBadge(text, isOk) {
+        const badge = document.getElementById('cloud-sync-badge');
+        if (!badge) return;
+        badge.textContent = text;
+        badge.style.color = isOk ? '#6ee7b7' : '#fcd34d';
+        badge.style.borderColor = isOk ? 'rgba(16, 185, 129, 0.45)' : 'rgba(245, 158, 11, 0.45)';
+        badge.style.background = isOk ? 'rgba(16, 185, 129, 0.16)' : 'rgba(245, 158, 11, 0.16)';
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        storeDocRef = doc(db, "storefront", "purple_trove_live_data");
+      } catch (err) {
+        console.error("Firebase init error:", err);
+        updateSyncBadge("● Offline Backup Mode", false);
+      }
+
       // ===================================================================
-      // 1. SANDBOX-PROOF STORAGE HELPER
+      // 1. LOCAL SESSION & FALLBACK STORAGE HELPER
       // ===================================================================
       const memoryStore = {};
       const safeStorage = {
@@ -1420,13 +1466,6 @@
           try {
             const ls = window['localStorage'];
             if (ls) ls.setItem(key, str);
-          } catch (e) {}
-        },
-        removeItem(key) {
-          delete memoryStore[key];
-          try {
-            const ls = window['localStorage'];
-            if (ls) ls.removeItem(key);
           } catch (e) {}
         }
       };
@@ -1481,6 +1520,7 @@
       const OWNER_EMAIL = 'mukunthpranav@gmail.com';
       const OWNER_PASSWORD = 'motouser@123';
       const STORAGE_KEY = 'purple_trove_storefront_v14';
+      const SESSION_KEY = 'purple_trove_session_email';
       const LEGACY_EYEBROW_STR = 'HTTPS://PURPLE-TROVE.COM/ • LUXURY STREETWEAR & POLOS';
       const WA_BASE = 'https://wa.me/91';
       const WA_DEST = '8903143255';
@@ -1696,72 +1736,115 @@
       }
 
       // ===================================================================
-      // 6. PERSISTENCE (LOAD & SAVE)
+      // 6. CLOUD FIRESTORE & LOCAL CACHE SYNC
       // ===================================================================
-      function loadState() {
-        try {
-          const raw =
-            safeStorage.getItem(STORAGE_KEY) ||
-            safeStorage.getItem('purple_trove_storefront_v13') ||
-            safeStorage.getItem('purple_trove_storefront_v12') ||
-            safeStorage.getItem('purple_trove_storefront_v11');
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            state.currentUserEmail = parsed.currentUserEmail ? String(parsed.currentUserEmail).trim().toLowerCase() : null;
-            state.registeredUsers = Array.isArray(parsed.registeredUsers) ? parsed.registeredUsers : [];
-            state.wrongPasswordAttempts = Array.isArray(parsed.wrongPasswordAttempts) ? parsed.wrongPasswordAttempts : [];
-            state.hero = parsed.hero ? { ...DEFAULT_HERO, ...parsed.hero } : { ...DEFAULT_HERO };
-            if (
-              !state.hero.eyebrow ||
-              String(state.hero.eyebrow).trim().toUpperCase() === LEGACY_EYEBROW_STR ||
-              String(state.hero.eyebrow).toUpperCase().includes('LUXURY STREETWEAR & POLOS')
-            ) {
-              state.hero.eyebrow = 'DRESS ELITE';
-            }
-            state.categories = Array.isArray(parsed.categories) && parsed.categories.length > 0
-              ? parsed.categories
-              : JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
-            state.products = Array.isArray(parsed.products)
-              ? parsed.products.map((p) => ({
-                  ...p,
-                  photos: Array.isArray(p.photos) ? [0, 1, 2, 3, 4].map((i) => String(p.photos[i] || '').trim()) : ['', '', '', '', ''],
-                  partners: sanitizePartners(p.partners)
-                }))
-              : [];
-            state.domainCard = sanitizeDomainCard(parsed.domainCard);
-            state.customerMessages = Array.isArray(parsed.customerMessages) ? parsed.customerMessages : [];
-          }
-        } catch (e) {
-          state.hero = { ...DEFAULT_HERO };
-          state.categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
-          state.products = [];
-          state.domainCard = { ...DEFAULT_DOMAIN_CARD };
-          state.customerMessages = [];
-          state.registeredUsers = [];
-          state.wrongPasswordAttempts = [];
+      function applyParsedStoreData(parsed) {
+        if (!parsed || typeof parsed !== 'object') return;
+        state.registeredUsers = Array.isArray(parsed.registeredUsers) ? parsed.registeredUsers : [];
+        state.wrongPasswordAttempts = Array.isArray(parsed.wrongPasswordAttempts) ? parsed.wrongPasswordAttempts : [];
+        state.hero = parsed.hero ? { ...DEFAULT_HERO, ...parsed.hero } : { ...DEFAULT_HERO };
+        if (
+          !state.hero.eyebrow ||
+          String(state.hero.eyebrow).trim().toUpperCase() === LEGACY_EYEBROW_STR ||
+          String(state.hero.eyebrow).toUpperCase().includes('LUXURY STREETWEAR & POLOS')
+        ) {
+          state.hero.eyebrow = 'DRESS ELITE';
         }
-        saveState();
+        state.categories = Array.isArray(parsed.categories) && parsed.categories.length > 0
+          ? parsed.categories
+          : JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+        state.products = Array.isArray(parsed.products)
+          ? parsed.products.map((p) => ({
+              ...p,
+              photos: Array.isArray(p.photos) ? [0, 1, 2, 3, 4].map((i) => String(p.photos[i] || '').trim()) : ['', '', '', '', ''],
+              partners: sanitizePartners(p.partners)
+            }))
+          : [];
+        state.domainCard = sanitizeDomainCard(parsed.domainCard);
+        state.customerMessages = Array.isArray(parsed.customerMessages) ? parsed.customerMessages : [];
       }
 
-      function saveState() {
+      function refreshActiveViewUI() {
+        renderHeaderAuth();
+        if (state.currentView === 'collection') renderCollectionView();
+        if (state.currentView === 'product-buy') renderBuyNowView();
+        if (state.currentView === 'contact') renderContactView();
+        if (state.currentView === 'id-accounts') renderIdAccountsPage();
+        if (state.currentView === 'wrong-passwords') renderWrongPasswordsPage();
+      }
+
+      function loadState() {
+        const savedSession = safeStorage.getItem(SESSION_KEY);
+        if (savedSession) {
+          state.currentUserEmail = String(savedSession).trim().toLowerCase();
+        }
+
+        try {
+          const raw = safeStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            applyParsedStoreData(JSON.parse(raw));
+          }
+        } catch (e) {}
+
+        if (storeDocRef) {
+          onSnapshot(
+            storeDocRef,
+            (docSnap) => {
+              updateSyncBadge("● Live Cloud Sync", true);
+              if (docSnap.exists()) {
+                const cloudData = docSnap.data();
+                applyParsedStoreData(cloudData);
+                safeStorage.setItem(STORAGE_KEY, JSON.stringify(cloudData));
+                refreshActiveViewUI();
+              } else {
+                saveState();
+              }
+            },
+            (error) => {
+              console.error("Firestore sync error:", error);
+              updateSyncBadge("● Cloud Sync Error (Check Rules)", false);
+            }
+          );
+        }
+      }
+
+      async function saveState() {
+        if (state.currentUserEmail) {
+          safeStorage.setItem(SESSION_KEY, state.currentUserEmail);
+        } else {
+          safeStorage.setItem(SESSION_KEY, '');
+        }
+
         state.domainCard = sanitizeDomainCard(state.domainCard);
         state.products = state.products.map((p) => ({
           ...p,
           partners: sanitizePartners(p.partners)
         }));
-        safeStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify({
-            currentUserEmail: state.currentUserEmail,
-            registeredUsers: state.registeredUsers,
-            wrongPasswordAttempts: state.wrongPasswordAttempts,
-            hero: state.hero,
-            categories: state.categories,
-            products: state.products,
-            domainCard: state.domainCard,
-            customerMessages: state.customerMessages
-          })
-        );
+
+        const payload = {
+          registeredUsers: state.registeredUsers,
+          wrongPasswordAttempts: state.wrongPasswordAttempts,
+          hero: state.hero,
+          categories: state.categories,
+          products: state.products,
+          domainCard: state.domainCard,
+          customerMessages: state.customerMessages,
+          updatedAt: new Date().toISOString()
+        };
+
+        safeStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+
+        if (storeDocRef) {
+          try {
+            updateSyncBadge("● Saving to Cloud...", true);
+            await setDoc(storeDocRef, payload);
+            updateSyncBadge("● Live Cloud Sync", true);
+          } catch (err) {
+            console.error("Failed to save to Firestore:", err);
+            updateSyncBadge("● Save Failed (Check Config/Rules)", false);
+            showToast("Cloud sync failed! Check Firebase config & Firestore rules.", "error");
+          }
+        }
       }
 
       // ===================================================================
@@ -2609,7 +2692,7 @@
                 state.registeredUsers.splice(idx, 1);
                 saveState();
                 renderIdAccountsPage();
-                showToast('User account deleted.', 'info');
+                showToast('User account deleted from cloud.', 'info');
               }
               break;
             }
@@ -2654,7 +2737,7 @@
 
             case 'logout':
               state.currentUserEmail = null;
-              saveState();
+              safeStorage.setItem(SESSION_KEY, '');
               renderHeaderAuth();
               switchView('collection');
               showToast('Signed out successfully.', 'info');
@@ -2857,7 +2940,7 @@
                 state.activeFilterCategoryId = 'ALL';
                 saveState();
                 renderCollectionView();
-                showToast('All data cleared. Clean defaults restored.', 'info');
+                showToast('All cloud data cleared. Clean defaults restored.', 'info');
               }
               break;
             }
@@ -2872,7 +2955,7 @@
 
           const formType = formEl.getAttribute('data-form');
 
-          // A. CREATE NEW ACCOUNT (LOCAL STORAGE)
+          // A. CREATE NEW ACCOUNT (SAVED TO CLOUD)
           if (formType === 'auth-signup') {
             const name = document.getElementById('signup-name-input').value.trim();
             const email = document.getElementById('signup-email-input').value.trim().toLowerCase();
@@ -2914,8 +2997,8 @@
             formEl.reset();
 
             statusEl.className = 'auth-feedback-text success';
-            statusEl.textContent = 'Account saved successfully! Redirecting to Sign In...';
-            showToast('Account created and saved!', 'success');
+            statusEl.textContent = 'Account saved to Cloud! Redirecting to Sign In...';
+            showToast('Account created and synced!', 'success');
 
             setTimeout(() => {
               setAuthModalView('signin');
@@ -2924,7 +3007,7 @@
             return;
           }
 
-          // B. SIGN IN (LOGS NAME, MAIL ID & WRONG PASSWORDS)
+          // B. SIGN IN (LOGS NAME, MAIL ID & WRONG PASSWORDS TO CLOUD)
           if (formType === 'auth-signin') {
             if (state.failedLoginAttempts >= 2) {
               setAuthModalView('lockout');
@@ -2951,7 +3034,7 @@
             if (authenticated) {
               state.failedLoginAttempts = 0;
               state.currentUserEmail = email;
-              saveState();
+              safeStorage.setItem(SESSION_KEY, email);
               renderHeaderAuth();
               formEl.reset();
               document.getElementById('modal-login').classList.add('hidden');
@@ -3020,7 +3103,7 @@
             saveState();
             document.getElementById('modal-category').classList.add('hidden');
             renderCollectionView();
-            showToast('Collection heading saved.', 'success');
+            showToast('Collection heading saved to cloud.', 'success');
             return;
           }
 
@@ -3086,7 +3169,7 @@
             saveState();
             document.getElementById('modal-product').classList.add('hidden');
             renderCollectionView();
-            showToast('Product saved to collection.', 'success');
+            showToast('Product saved & synced across all devices!', 'success');
             return;
           }
 
@@ -3204,14 +3287,36 @@
           }
         });
 
+        // Compress uploaded device images so they fit easily within Firestore 1MB document limit
         document.addEventListener('change', (e) => {
           const fileIdxAttr = e.target.getAttribute('data-photo-file-idx');
           if (fileIdxAttr !== null && e.target.files && e.target.files[0]) {
             const idx = Number(fileIdxAttr);
             const reader = new FileReader();
             reader.onload = function (ev) {
-              state.draftPhotos[idx] = ev.target.result;
-              renderDraftPhotoSlots();
+              const img = new Image();
+              img.onload = function () {
+                const canvas = document.createElement('canvas');
+                const maxDim = 600;
+                let w = img.width;
+                let h = img.height;
+                if (w > maxDim || h > maxDim) {
+                  if (w > h) {
+                    h = Math.round((h * maxDim) / w);
+                    w = maxDim;
+                  } else {
+                    w = Math.round((w * maxDim) / h);
+                    h = maxDim;
+                  }
+                }
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, w, h);
+                state.draftPhotos[idx] = canvas.toDataURL('image/jpeg', 0.72);
+                renderDraftPhotoSlots();
+              };
+              img.src = ev.target.result;
             };
             reader.readAsDataURL(e.target.files[0]);
           }
